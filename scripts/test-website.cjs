@@ -11,11 +11,14 @@ execFileSync(require('@ffmpeg-installer/ffmpeg').path, ['-loglevel', 'error', '-
 execFileSync(process.execPath, [path.join(__dirname, 'build-website.cjs')]);
 const bytes = fs.readFileSync(fixture).toString('base64');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const headers = fs.readFileSync(path.join(root, 'site/_headers'), 'utf8');
+const csp = headers.match(/Content-Security-Policy: (.+)/)[1].trim();
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const file = path.resolve(output, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
   if (!file.startsWith(output + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
   res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
+  res.setHeader('Content-Security-Policy', csp);
   fs.createReadStream(file).pipe(res);
 });
 (async () => {
@@ -25,21 +28,46 @@ const server = http.createServer((req, res) => {
     browser = await chromium.launch({ channel: 'chrome', headless: true });
     const page = await browser.newPage();
     const errors = [];
+    const requests = [];
+    const messages = [];
+    page.on('console', message => { if (message.type() === 'error' || message.type() === 'warning') messages.push(message.text()); });
     page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request => requests.push(request.url()));
     await page.addInitScript(({ bytes }) => {
-      const blob = new File([Uint8Array.from(atob(bytes), c => c.charCodeAt(0))], 'sample.mp4', { type: 'video/mp4' });
+      const blob = new File([Uint8Array.from(atob(bytes), c => c.charCodeAt(0))], 'private-canary-7429.mp4', { type: 'video/mp4' });
+      const stored = new Map();
+      window.__testCache = stored;
+      const cache = { async *values() { for (const name of stored.keys()) yield { kind: 'file', name }; },
+        async getFileHandle(name, options = {}) {
+          if (!stored.has(name) && !options.create) throw new DOMException('Missing', 'NotFoundError');
+          return { name, getFile: async () => stored.get(name), createWritable: async () => ({
+            write: async value => stored.set(name, value), close: async () => {}, abort: async () => {} }) };
+        }, async removeEntry(name) { stored.delete(name); } };
       const directory = { name: 'Test', kind: 'directory', queryPermission: async () => 'granted', requestPermission: async () => 'granted',
+        async getDirectoryHandle(name) { if (name !== '.quadrevo-cache') throw Error('Unexpected directory'); return cache; },
         async *values() { yield { kind: 'file', name: blob.name, getFile: async () => blob }; }, async removeEntry() {} };
       window.showDirectoryPicker = async () => directory;
     }, { bytes });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.getByRole('button', { name: 'Escolher pasta' }).click();
     await page.locator('main button').first().waitFor();
+    try {
+      await page.waitForFunction(() => Array.from(window.__testCache.keys()).some(name => name.endsWith('.jpg')), null, { timeout: 12000 });
+    } catch (error) {
+      console.error('Diagnóstico', await page.locator('#stage').textContent(), await page.locator('#stats').textContent(), messages.slice(-5), errors);
+      throw error;
+    }
     await page.locator('main button').first().click();
     await page.locator('dialog[open] #player').waitFor();
     await page.waitForFunction(() => document.querySelector('#player').readyState >= 1);
     await page.locator('#closePlayer').click();
     await page.getByRole('button', { name: 'Atualizar' }).click();
+    await page.waitForTimeout(500);
+    if (requests.some(url => url.includes('private-canary-7429'))) throw Error('Nome local enviado em uma requisição');
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    if (requests.some(url => !url.startsWith(origin + '/') && !url.startsWith('blob:') && !url.startsWith('data:'))) throw Error('Requisição externa inesperada');
+    const blocked = await page.evaluate(async () => { try { await fetch('/privacy-probe'); return false; } catch { return true; } });
+    if (!blocked) throw Error('CSP não bloqueou conexão');
     if (errors.length) throw Error(errors.join('\n'));
     console.log('Galeria web, seleção, reprodução e atualização verificadas.');
   } finally { await browser?.close(); server.close(); }
