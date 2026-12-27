@@ -26,9 +26,11 @@ O backend em `src-tauri/src/main.rs` controla a varredura, o acesso aos vídeos 
 
 ## Microsoft Store (Windows)
 
+Os artefatos da Store ficam em `artifacts/`. Os materiais da listagem versionados estão em `artifacts/store-listing/` e os pacotes MSIX gerados ficam em `artifacts/store/`, fora do Git.
+
 O projeto gera um pacote MSIX com MakeAppx, incluído no Windows SDK. Instale o SDK e mantenha Node.js e Rust disponíveis.
 
-Para testar o empacotamento com uma identidade provisória, execute `npm run store:dev`. O pacote fica em `artifacts/store` com o sufixo `_DEV`. Ele não deve ser enviado à Store.
+Para testar o empacotamento com uma identidade provisória, execute `npm run store:dev`. O pacote fica em `artifacts/store/development` com o sufixo `_DEV`. Ele não deve ser enviado à Store.
 
 Após reservar o nome no Partner Center, copie `store/identity.example.json` para `store/identity.local.json`. Preencha `name`, `publisher` e `publisherDisplayName` com os valores exatos da identidade do produto no Partner Center. O arquivo local fica fora do Git.
 
