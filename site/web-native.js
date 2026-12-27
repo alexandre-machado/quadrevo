@@ -54,6 +54,22 @@ async function rememberWebDirectory(directory){
   })
  }catch(error){console.warn('Não foi possível lembrar a pasta',error)}
 }
+async function forgetFolder(){
+ if(webLoading)return
+ webLoading=true
+ try{
+  const db=await database
+  await new Promise((resolve,reject)=>{
+   const transaction=db.transaction('pastas','readwrite')
+   transaction.objectStore('pastas').delete('web-root')
+   transaction.oncomplete=resolve;transaction.onabort=()=>reject(transaction.error)
+  })
+  await clearGallery()
+  releaseWebUrls()
+  webDirectory=null;webFiles=[];webEntries.clear();webWritePermission=null
+  showWebWelcome()
+ }finally{webLoading=false}
+}
 async function restoreWebDirectory(){
  try{
   const db=await database
@@ -63,6 +79,7 @@ async function restoreWebDirectory(){
   })
   if(!dir||webDirectory)return
   webDirectory=dir
+  setFolderSelected(true)
   document.getElementById('webChooseOther').hidden=false
   if(await dir.queryPermission({mode:'readwrite'})==='granted')await refresh()
   else webStatus('Autorize o acesso à pasta lembrada para abrir a galeria.')
@@ -125,6 +142,7 @@ async function loadLibrary(pick){
   const selected=await scanWebDirectory(dir)
   releaseWebUrls()
   webDirectory=dir;webFiles=selected;cacheFolder=diskCache
+  setFolderSelected(true)
   await clearLegacyWebCache()
   if(dir)await rememberWebDirectory(dir)
   pathPanel.hidden=true

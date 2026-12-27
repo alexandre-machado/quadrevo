@@ -67,6 +67,16 @@ const server = http.createServer((req, res) => {
     await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
     await page.getByRole('button', { name: 'Abrir galeria' }).click();
     await page.locator('#appContent').waitFor();
+    const cacheSize = await page.evaluate(() => window.__testCache.size);
+    await page.getByRole('button', { name: 'Remover pasta da galeria' }).click();
+    await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    if (await page.evaluate(() => window.__testCache.size) !== cacheSize) throw Error('Remover pasta apagou cache');
+    await page.reload();
+    await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    await page.getByRole('button', { name: 'Abrir galeria' }).click();
+    await page.locator('main button').first().waitFor();
+    await page.setViewportSize({ width: 480, height: 800 });
+    if (await page.locator('#galleryHeader').evaluate(el => getComputedStyle(el).position) !== 'sticky') throw Error('Barra não fixa');
     const about = await browser.newPage();
     await about.goto(`http://127.0.0.1:${server.address().port}/about/`);
     const style = await about.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
