@@ -65,6 +65,11 @@ jobs:
           name: store-msix
           path: artifacts/store/*.msix
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-listing
+          path: store/listing/
+          if-no-files-found: error
 
   publish:
     needs: package

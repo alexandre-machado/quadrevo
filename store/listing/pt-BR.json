@@ -1,0 +1,22 @@
+{
+  "language": "pt-BR",
+  "name": "Quadrevo",
+  "shortDescription": "Galeria de vídeos locais com prévias animadas, reprodução integrada e navegação rápida pela sua biblioteca.",
+  "description": "O Quadrevo transforma suas pastas de vídeos em uma galeria visual organizada. Selecione uma pasta, explore a grade de miniaturas e passe o mouse para visualizar prévias animadas. Use o player integrado para assistir, avançar e retroceder, ajustar o volume e alternar para tela cheia. Busque por nome ou pasta e ordene por nome, data ou tamanho. O cache de prévias permanece no computador.",
+  "features": [
+    "Galeria com miniaturas e prévias animadas",
+    "Reprodução integrada e tela cheia",
+    "Busca por nome ou pasta",
+    "Ordenação por nome, data e tamanho",
+    "Duração, resolução e tamanho dos vídeos",
+    "Controle de volume e ganho de áudio",
+    "Temas claro e escuro",
+    "Exclusão de vídeos com confirmação"
+  ],
+  "screenshots": [
+    { "file": "screenshots/01-galeria.png", "caption": "Explore a biblioteca em uma grade de miniaturas." },
+    { "file": "screenshots/02-reprodutor.png", "caption": "Assista aos vídeos no reprodutor integrado." },
+    { "file": "screenshots/03-busca.png", "caption": "Encontre vídeos por nome ou pasta." },
+    { "file": "screenshots/04-navegacao.png", "caption": "Ordene a biblioteca e explore as prévias." }
+  ]
+}
