@@ -38,6 +38,7 @@ body.web-welcome #windowBar,body.web-welcome #appContent,body.web-welcome>dialog
 #webWelcome .preview-head span{margin-left:auto;color:#a7afbf;font-size:.8rem;padding:0}
 #webWelcome .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #webWelcome .tile{aspect-ratio:16/10;border-radius:12px;position:relative;overflow:hidden}
+#webWelcome .tile img{display:block;width:100%;height:100%;object-fit:cover}
 #webWelcome .one{background:linear-gradient(155deg,#ea9e77,#815b9e 45%,#273850 46%,#192539)}
 #webWelcome .two{background:linear-gradient(30deg,#172e43,#377788 45%,#92c9c4 46%,#457b97)}
 #webWelcome .three{background:linear-gradient(145deg,#6d548f,#b18cbf 42%,#594379 43%,#2f284b)}

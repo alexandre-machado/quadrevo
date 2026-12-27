@@ -7,6 +7,7 @@ const source = path.join(root, 'site');
 fs.mkdirSync(path.join(output, 'privacy'), { recursive: true });
 fs.mkdirSync(path.join(output, 'about'), { recursive: true });
 fs.mkdirSync(path.join(output, 'fonts'), { recursive: true });
+fs.cpSync(path.join(source, 'images'), path.join(output, 'images'), { recursive: true });
 fs.copyFileSync(path.join(source, 'index.html'), path.join(output, 'about/index.html'));
 fs.copyFileSync(path.join(source, 'style.css'), path.join(output, 'about/style.css'));
 for (const file of ['web-native.js', 'web-cache.js', 'web.css', '_headers']) {
