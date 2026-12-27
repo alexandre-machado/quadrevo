@@ -10,7 +10,6 @@ jobs:
   check:
     runs-on: windows-latest
     steps:
-      - uses: microsoft/microsoft-store-apppublisher@v1.4
       - name: Check product access without publishing
         shell: pwsh
         env:
@@ -22,8 +21,17 @@ jobs:
           foreach ($name in @('TENANT_ID', 'SELLER_ID', 'CLIENT_ID', 'CLIENT_SECRET')) {
             if (![Environment]::GetEnvironmentVariable($name)) { throw "Secret ausente: $name" }
           }
-          msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
-          if ($LASTEXITCODE -ne 0) { throw 'Falha ao configurar o acesso ao Partner Center.' }
-          $null = & msstore apps get 9N1R4FB7CQR9
-          if ($LASTEXITCODE -ne 0) { throw 'Não foi possível consultar o produto Quadrevo.' }
+          $token = Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$env:TENANT_ID/oauth2/token" -Body @{
+            grant_type = 'client_credentials'
+            client_id = $env:CLIENT_ID
+            client_secret = $env:CLIENT_SECRET
+            resource = 'https://manage.devcenter.microsoft.com'
+          } -SkipHttpErrorCheck -StatusCodeVariable tokenStatus
+          if ($tokenStatus -ne 200) {
+            Write-Host "OAuth HTTP $tokenStatus; códigos Microsoft $($token.error_codes -join ',')"
+            throw 'Falha na autenticação do Microsoft Entra.'
+          }
+          $null = Invoke-RestMethod -Method Get -Uri 'https://manage.devcenter.microsoft.com/v1.0/my/applications/9N1R4FB7CQR9' -Headers @{ Authorization = "Bearer $($token.access_token)" } -SkipHttpErrorCheck -StatusCodeVariable storeStatus
+          Write-Host "Store API HTTP $storeStatus"
+          if ($storeStatus -ne 200) { throw 'Não foi possível consultar o produto Quadrevo.' }
           Write-Host 'Acesso ao produto verificado. Nenhuma publicação foi enviada.'
