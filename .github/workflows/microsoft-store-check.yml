@@ -2,6 +2,11 @@ name: Check Microsoft Store access
 
 on:
   workflow_dispatch:
+    inputs:
+      expected_tenant_id:
+        description: 'ID do tenant exibido em Account settings → Tenants'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -17,9 +22,16 @@ jobs:
           SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
           CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+          EXPECTED_TENANT_ID: ${{ inputs.expected_tenant_id }}
         run: |
           foreach ($name in @('TENANT_ID', 'SELLER_ID', 'CLIENT_ID', 'CLIENT_SECRET')) {
             if (![Environment]::GetEnvironmentVariable($name)) { throw "Secret ausente: $name" }
+          }
+          if ($env:EXPECTED_TENANT_ID) {
+            if ($env:TENANT_ID.Trim() -ine $env:EXPECTED_TENANT_ID.Trim()) {
+              throw 'O tenant do GitHub difere do tenant associado no Partner Center.'
+            }
+            Write-Host 'O tenant do GitHub corresponde ao tenant associado.'
           }
           $token = Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$env:TENANT_ID/oauth2/token" -Body @{
             grant_type = 'client_credentials'
