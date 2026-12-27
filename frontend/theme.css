@@ -1,0 +1,53 @@
+:root {
+ color-scheme: dark;
+ --background:#101217; --surface:#1b1f28; --control:#252a36; --hover:#343b4b;
+ --text:#f1f3f7; --muted:#a7afbf; --focus:#b2a7ff; --accent:#8b7cff;
+ --border:#363c49; --field:#151820; --bar:#181b23; --line:#292e39;
+ --primary:#a394ff; --on-primary:#171329; --radius:20px;
+}
+@media (prefers-color-scheme:light) {
+ :root {
+  color-scheme:light;
+  --background:#f5f5fa; --surface:#ffffff; --control:#e7e6f1; --hover:#dcd9ef;
+  --text:#202131; --muted:#50556a; --focus:#5743c9; --accent:#604bd5;
+  --border:#c7c7d6; --field:#fff; --bar:#eeedf6; --line:#d9d8e4;
+  --primary:#604bd5; --on-primary:#fff;
+ }
+}
+#windowBar{background:var(--bar);border-bottom:1px solid var(--line);box-sizing:border-box}
+#windowDrag{gap:9px;letter-spacing:-.35px;font-size:16px}
+.brandMark{width:30px;height:30px;flex:none}
+#appContent{color-scheme:inherit}
+#galleryHeader{border-bottom:1px solid var(--line)}
+.galleryHeading strong{letter-spacing:-1px}
+button:where(:not(main button,#windowButtons button,#tip)){background:var(--control);color:var(--text)}
+button:where(:not(main button,#windowButtons button,#tip)):hover{background:var(--hover)}
+#chooseFolder,#chooseFolder:hover{background:var(--primary);color:var(--on-primary)}
+input:not([type=range]),select,.searchField{background:var(--field);border-color:var(--border)}
+.searchField input:not([type=range]),.sortField select{background:transparent}
+.sortField{border-color:var(--border)}
+#activity{border-color:var(--line)}
+.statusDot{background:var(--accent)}
+#pathPanel,dialog{background:var(--surface)}
+#tip{border-color:var(--border)}
+#confirmDelete,#deleteVideo,#transport #deleteVideo{background:#502323;color:#ffb9b9}
+#confirmDelete:hover,#deleteVideo:hover,#transport #deleteVideo:hover{background:#682b2b}
+#transport button{color:var(--text)}
+#transport button:hover{background:var(--hover)}
+@media (prefers-color-scheme:light) {
+ #confirmDelete,#deleteVideo,#transport #deleteVideo{background:#fbe1e1;color:#8f1823}
+ #confirmDelete:hover,#deleteVideo:hover,#transport #deleteVideo:hover{background:#f5caca}
+ #audioStatus{color:#815000}
+ #deleteError{color:#8f1823}
+}
+@font-face{
+ font-family:Manrope;src:url("./fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+ font-style:normal;font-weight:200 800;font-display:swap;
+ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+ font-family:Manrope;src:url("./fonts/manrope-latin-wght-normal.woff2") format("woff2");
+ font-style:normal;font-weight:200 800;font-display:swap;
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{font-family:Manrope,"Segoe UI",Arial,sans-serif}

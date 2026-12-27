@@ -49,7 +49,7 @@ fn scan(
         let kind = entry.file_type().map_err(|e| e.to_string())?;
         let path = entry.path();
         if kind.is_dir() {
-            if entry.file_name() != ".galeria-cache" {
+            if entry.file_name() != ".galeria-cache" && entry.file_name() != ".quadrevo-cache" {
                 scan(root, &path, paths, videos)?;
             }
             continue;
@@ -110,6 +110,20 @@ async fn library(
     folder_path: Option<String>,
 ) -> Result<Option<Collection>> {
     let config = app.path().app_config_dir().map_err(|e| e.to_string())?;
+    // Preserve settings from the previous application identifier on first launch.
+    if let Some(parent) = config.parent() {
+        let legacy = parent.join("local.galeria.videos");
+        if legacy.is_dir() {
+            fs::create_dir_all(&config).map_err(|e| e.to_string())?;
+            for name in ["library.txt", "window.json", "display.json"] {
+                let source = legacy.join(name);
+                let target = config.join(name);
+                if source.is_file() && !target.exists() {
+                    fs::copy(source, target).map_err(|e| e.to_string())?;
+                }
+            }
+        }
+    }
     let settings = config.join("library.txt");
     let root = if let Some(value) = folder_path {
         let path = PathBuf::from(value);
@@ -145,7 +159,7 @@ async fn library(
     let mut paths = Vec::new();
     let mut videos = Vec::new();
     scan(&root, &root, &mut paths, &mut videos)?;
-    let cache = fs::create_dir_all(root.join(".galeria-cache")).is_ok();
+    let cache = fs::create_dir_all(video_cache_dir(&root)).is_ok();
     let scope = app.asset_protocol_scope();
     let state = app.state::<RwLock<Library>>();
     let mut current = state.write().map_err(|e| e.to_string())?;
@@ -187,13 +201,20 @@ async fn read_video(
     Ok(tauri::ipc::Response::new(data))
 }
 
+// Reuse an existing legacy cache so previews and metadata remain available.
+fn video_cache_dir(root: &Path) -> PathBuf {
+    let current = root.join(".quadrevo-cache");
+    let legacy = root.join(".galeria-cache");
+    if !current.exists() && legacy.is_dir() { legacy } else { current }
+}
+
 fn cache_dir(state: &RwLock<Library>) -> Result<PathBuf> {
     let current = state.read().map_err(|e| e.to_string())?;
     let root = &current.root;
     if root.as_os_str().is_empty() {
         return Err("Pasta indisponível".into());
     }
-    Ok(root.join(".galeria-cache"))
+    Ok(video_cache_dir(root))
 }
 
 fn cache_file(state: &RwLock<Library>, name: &str) -> Result<PathBuf> {
@@ -274,7 +295,7 @@ fn delete_video(state: State<'_, RwLock<Library>>, id: usize, cache_names: Vec<S
                 || !matches!(ext, "jpg" | "gif" | "json") {
                 return Err("Nome inválido".to_string());
             }
-            Ok(library.root.join(".galeria-cache").join(name))
+            Ok(video_cache_dir(&library.root).join(name))
         })
         .collect::<Result<Vec<_>>>()?;
     fs::remove_file(path).map_err(|e| e.to_string())?;
@@ -439,5 +460,5 @@ fn main() {
             delete_video
         ])
         .run(tauri::generate_context!())
-        .expect("Falha ao iniciar a galeria");
+        .expect("Falha ao iniciar Quadrevo");
 }

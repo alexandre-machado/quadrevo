@@ -1,5 +1,5 @@
 {
-  "name": "galeria-tauri",
+  "name": "quadrevo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0"
   }
 }
