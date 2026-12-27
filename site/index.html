@@ -6,13 +6,14 @@
   <meta name="description" content="Conheça o Quadrevo, uma galeria de vídeos para explorar sua biblioteca local.">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/about/style.css">
+  <link rel="stylesheet" href="/about/platforms.css">
   <title>Quadrevo — Galeria de vídeos</title>
 </head>
 <body>
   <header class="shell top"><a class="brand" href="/"><img src="/icon.svg" alt="">Quadrevo</a><a href="/privacy/">Privacidade</a></header>
   <main class="shell">
     <section class="hero">
-      <div><p class="eyebrow">GALERIA DE VÍDEOS</p><h1>Sua biblioteca em uma nova perspectiva.</h1><p class="intro">Explore vídeos em suas pastas com prévias, busca e reprodução em uma interface feita para navegar com facilidade.</p><a class="button" href="https://apps.microsoft.com/detail/9N1R4FB7CQR9">Ver na Microsoft Store <span aria-hidden="true">↗</span></a></div>
+      <div><p class="eyebrow">GALERIA DE VÍDEOS</p><h1>Sua biblioteca em uma nova perspectiva.</h1><p class="intro">Explore vídeos em suas pastas com prévias, busca e reprodução. Escolha como usar o Quadrevo no seu dispositivo.</p><a class="button" id="openBrowser" href="/?abrir=galeria">Usar no navegador</a></div>
       <div class="preview" aria-label="Exemplo da galeria Quadrevo">
         <div class="preview-head"><img src="/icon.svg" alt=""> Quadrevo <span>Galeria</span></div>
         <div class="tiles">
@@ -22,6 +23,15 @@
           <div class="tile"><img src="/images/shows.webp" alt="Banda tocando sob luzes de palco"></div>
         </div>
         <div class="preview-line"><i></i></div>
+      </div>
+    </section>
+    <section class="platforms" aria-labelledby="platformTitle">
+      <p class="eyebrow">FORMAS DE USAR</p>
+      <h2 id="platformTitle">Escolha como abrir o Quadrevo</h2>
+      <div class="platform-grid">
+        <article><p class="platform-tag">Navegador</p><h3>Use no site</h3><p>Abra uma pasta local no Chrome ou Edge. Seus vídeos permanecem no dispositivo.</p><a href="/?abrir=galeria">Abrir galeria web</a></article>
+        <article><p class="platform-tag">Windows · EXE</p><h3>Baixe o executável</h3><p>Execute o aplicativo no Windows. Requer WebView2 e o arquivo ainda não possui assinatura digital.</p><a href="/downloads/Quadrevo.exe" download>Baixar Quadrevo.exe</a><a class="checksum" href="/downloads/Quadrevo.exe.sha256" download>Ver SHA-256</a></article>
+        <article><p class="platform-tag">Microsoft Store</p><h3>Instale pela loja</h3><p>Consulte a disponibilidade na Microsoft Store e receba atualizações pelo canal da loja.</p><a href="https://apps.microsoft.com/detail/9N1R4FB7CQR9">Abrir Microsoft Store ↗</a></article>
       </div>
     </section>
     <section class="features" aria-label="Recursos">
