@@ -79,6 +79,7 @@ try {
     }
 
     $output = Join-Path $root 'artifacts/store'
+    if ($Development) { $output = Join-Path $output 'development' }
     $stage = Join-Path $output ('.work/' + [guid]::NewGuid().ToString())
     $assets = Join-Path $stage 'Assets'
     New-Item -ItemType Directory -Path $assets -Force | Out-Null

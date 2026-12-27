@@ -10,7 +10,7 @@ const { chromium } = require('playwright')
 const ffmpeg = require('@ffmpeg-installer/ffmpeg').path
 
 const root = path.resolve(__dirname, '..')
-const output = path.join(root, 'store', 'listing')
+const output = path.join(root, 'artifacts', 'store-listing')
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'quadrevo-listing-'))
 const icon = fs.readFileSync(path.join(root, 'quadrevo-icon.svg'), 'utf8')
 const iconInner = icon.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>[\s\S]*$/, '')
@@ -31,6 +31,60 @@ function logos() {
     const k = w / 720
     raster(svg(w, w * 1.5, '<g transform="scale(' + k + ')">' + artwork(720, 1080, true) + '</g>'), path.join(folder, 'poster-' + w + 'x' + w * 1.5 + '.png'))
   }
+  const featured = directory(path.join(output, 'featured'))
+  for (const [w, h] of [[1920, 1080], [3840, 2160]]) {
+    raster(featureArt(w, h, 'wide'), path.join(featured, 'super-hero-' + w + 'x' + h + '.png'))
+  }
+  raster(featureArt(584, 800, 'portrait'), path.join(featured, 'xbox-key-584x800.png'))
+  raster(featureArt(1920, 1080, 'titled'), path.join(featured, 'xbox-titled-1920x1080.png'))
+  raster(featureArt(1080, 1080, 'square'), path.join(featured, 'xbox-featured-1080x1080.png'))
+}
+
+function featureArt(width, height, mode) {
+  const [w, h] = mode === 'portrait' ? [584, 800] : mode === 'square' ? [800, 800] : [1200, 675]
+  let contours = ''
+  for (let i = 0; i < 24; i++) {
+    const y = h * .34 + i * h * .038
+    contours += '<path d="M-80 ' + y + ' Q' + w * .25 + ' ' + (y - h * .24) + ' ' + w * .54 + ' ' + y +
+      ' T' + (w + 100) + ' ' + (y - h * .12) + '" fill="none" stroke="#9e91ff" stroke-opacity=".12" stroke-width="1.2"/>'
+  }
+  let scene = '<defs>' +
+    '<linearGradient id="edge" x2="1" y2="1"><stop stop-color="#d0c4ff"/><stop offset=".45" stop-color="#8171f6"/><stop offset="1" stop-color="#3c3f8d"/></linearGradient>' +
+    '<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#6161bc"/><stop offset="1" stop-color="#22254d"/></linearGradient>' +
+    '<linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#fb9fc9"/><stop offset=".38" stop-color="#8c78ff"/><stop offset=".75" stop-color="#366fc6"/><stop offset="1" stop-color="#253671"/></linearGradient>' +
+    '<radialGradient id="sun"><stop stop-color="#fff2df"/><stop offset=".55" stop-color="#ffc5e6"/><stop offset="1" stop-color="#ae9aff"/></radialGradient>' +
+    '<clipPath id="screen"><rect x="83" y="99" width="595" height="330" rx="27"/></clipPath></defs>'
+  scene += '<g transform="rotate(-12 395 290)">' +
+    '<rect x="146" y="171" width="590" height="325" rx="34" fill="#13172f" stroke="#444578" stroke-width="5"/>' +
+    '<rect x="112" y="134" width="590" height="325" rx="34" fill="url(#glass)" stroke="#6861b7" stroke-width="5"/>' +
+    '<rect x="80" y="96" width="601" height="336" rx="30" fill="url(#sky)" stroke="url(#edge)" stroke-width="7"/>' +
+    '<g clip-path="url(#screen)"><circle cx="503" cy="188" r="57" fill="url(#sun)"/>'
+  for (let layer = 0; layer < 7; layer++) {
+    let d = 'M65 440 L65 ' + (242 + layer * 24)
+    for (let x = 65; x <= 705; x += 16) {
+      d += ' L' + x + ' ' + Math.round(242 + layer * 24 + Math.sin(x / (62 + layer * 7) + layer * 1.3) * (35 - layer * 2))
+    }
+    d += ' L705 445 Z'
+    scene += '<path d="' + d + '" fill="' + ['#826ad4', '#695cc1', '#5555ac', '#46499b', '#373c85', '#303573', '#262d62'][layer] + '"/>'
+  }
+  scene += '</g><path d="M107 111 H638" stroke="#ffffff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M155 481 H685" stroke="#8277ea" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>'
+  let placement, title = ''
+  if (mode === 'portrait') {
+    placement = 'translate(-13 245) scale(.79)'
+    title = '<text x="292" y="172" text-anchor="middle" font-size="73" font-weight="700">Quadrevo</text>'
+  } else if (mode === 'square') {
+    placement = 'translate(12 170) scale(1.04)'
+  } else {
+    placement = 'translate(535 35) scale(.88)'
+    if (mode === 'titled') title = '<text x="82" y="340" font-size="96" font-weight="700">Quadrevo</text>'
+  }
+  const background = '<defs><radialGradient id="ambient" cx="75%" cy="40%" r="80%">' +
+    '<stop stop-color="#39316f"/><stop offset=".45" stop-color="#22243e"/><stop offset="1" stop-color="#101217"/>' +
+    '</radialGradient></defs><rect width="' + w + '" height="' + h + '" fill="url(#ambient)"/>' + contours
+  const content = background + '<g transform="' + placement + '">' + scene + '</g>' +
+    '<g font-family="Segoe UI,Arial,sans-serif" fill="#f1f3f7">' + title + '</g>'
+  return svg(width, height, '<g transform="scale(' + width / w + ' ' + height / h + ')">' + content + '</g>')
 }
 function artwork(w, h, portrait) {
   const s = portrait ? 370 : 420
@@ -151,6 +205,7 @@ function serve(data) {
 async function main() {
   directory(path.join(output, 'screenshots'))
   logos()
+  if (process.argv.includes('--art-only')) return
   const data = fixtures()
   const server = serve(data)
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
