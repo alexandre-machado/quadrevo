@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'artifacts', 'website');
@@ -8,11 +9,26 @@ fs.mkdirSync(path.join(output, 'privacy'), { recursive: true });
 fs.mkdirSync(path.join(output, 'about'), { recursive: true });
 fs.mkdirSync(path.join(output, 'fonts'), { recursive: true });
 fs.cpSync(path.join(source, 'images'), path.join(output, 'images'), { recursive: true });
+const executable = [
+  path.join(root, 'artifacts/website-download/Quadrevo.exe'),
+  path.join(root, 'src-tauri/target/release/quadrevo.exe')
+].find(file => fs.existsSync(file));
+if (process.env.CI && !executable) throw Error('Executável Windows ausente para publicação.');
+if (executable) {
+  const download = path.join(output, 'downloads');
+  fs.mkdirSync(download, { recursive: true });
+  const bytes = fs.readFileSync(executable);
+  if (bytes.length > 25 * 1024 * 1024) throw Error('Executável excede o limite de arquivo do Cloudflare.');
+  fs.copyFileSync(executable, path.join(download, 'Quadrevo.exe'));
+  fs.writeFileSync(path.join(download, 'Quadrevo.exe.sha256'), crypto.createHash('sha256').update(bytes).digest('hex') + '  Quadrevo.exe\n');
+}
 fs.copyFileSync(path.join(source, 'index.html'), path.join(output, 'about/index.html'));
 fs.copyFileSync(path.join(source, 'style.css'), path.join(output, 'about/style.css'));
+fs.copyFileSync(path.join(source, 'platforms.css'), path.join(output, 'about/platforms.css'));
 for (const file of ['web-native.js', 'web-cache.js', 'web.css', '_headers']) {
   fs.copyFileSync(path.join(source, file), path.join(output, file));
 }
+fs.appendFileSync(path.join(output, 'web.css'), '\n' + fs.readFileSync(path.join(source, 'platforms.css'), 'utf8'));
 fs.copyFileSync(path.join(root, 'frontend/theme.css'), path.join(output, 'theme.css'));
 for (const file of ['manrope-latin-wght-normal.woff2', 'manrope-latin-ext-wght-normal.woff2', 'OFL-Manrope.txt']) {
   fs.copyFileSync(path.join(root, 'frontend/fonts', file), path.join(output, 'fonts', file));
@@ -27,7 +43,7 @@ const landing = fs.readFileSync(path.join(source, 'index.html'), 'utf8').match(/
 if (!landing) throw Error('Hotsite sem body');
 const welcome = landing[1]
   .replace('<main class="shell">', '<div class="shell welcome-main">').replace('</main>', '</div>')
-  .replace('<a class="button"', '<button class="welcome-open" id="webOpen" type="button">Abrir galeria</button><button class="welcome-other" id="webChooseOther" type="button" hidden>Escolher outra pasta</button><output id="webWelcomeStatus" aria-live="polite"></output><a class="button"');
+  .replace('<a class="button" id="openBrowser" href="/?abrir=galeria">Usar no navegador</a>', '<button class="welcome-open" id="webOpen" type="button">Abrir galeria</button><button class="welcome-other" id="webChooseOther" type="button" hidden>Escolher outra pasta</button><output id="webWelcomeStatus" aria-live="polite"></output>');
 gallery = gallery.replace('<div id="windowBar">', `<body class="web-welcome"><section id="webWelcome" aria-label="Quadrevo">${welcome}</section><div id="windowBar">`);
 
 // Keep the desktop interface shared while replacing browser-only persistence paths.

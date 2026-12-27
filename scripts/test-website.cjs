@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
@@ -50,6 +51,12 @@ const server = http.createServer((req, res) => {
     }, { bytes });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    await page.getByRole('link', { name: 'Baixar Quadrevo.exe' }).waitFor();
+    const exeResponse = await page.request.get(`http://127.0.0.1:${server.address().port}/downloads/Quadrevo.exe`);
+    const hashResponse = await page.request.get(`http://127.0.0.1:${server.address().port}/downloads/Quadrevo.exe.sha256`);
+    if (!exeResponse.ok() || !hashResponse.ok()) throw Error('Download Windows indisponível');
+    const digest = crypto.createHash('sha256').update(await exeResponse.body()).digest('hex');
+    if (!(await hashResponse.text()).startsWith(digest)) throw Error('SHA-256 inválido');
     await page.waitForFunction(() => [...document.querySelectorAll('#webWelcome .tile img')].length === 4 &&
       [...document.querySelectorAll('#webWelcome .tile img')].every(img => img.complete && img.naturalWidth > 0));
     await page.getByRole('button', { name: 'Abrir galeria' }).click();
@@ -84,6 +91,10 @@ const server = http.createServer((req, res) => {
     const style = await about.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
     if (style === 'rgba(0, 0, 0, 0)') throw Error('CSS do hotsite não carregou');
     await about.close();
+    const direct = await browser.newPage();
+    await direct.goto(`http://127.0.0.1:${server.address().port}/?abrir=galeria`);
+    await direct.locator('#appContent').waitFor();
+    await direct.close();
     await page.waitForTimeout(500);
     if (requests.some(url => url.includes('private-canary-7429'))) throw Error('Nome local enviado em uma requisição');
     const origin = `http://127.0.0.1:${server.address().port}`;

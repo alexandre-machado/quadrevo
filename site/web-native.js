@@ -8,6 +8,7 @@ function showWebGallery(){
  document.getElementById('webWelcomeStatus').textContent=''
 }
 function showWebWelcome(){
+ if(new URLSearchParams(location.search).get('abrir')==='galeria')history.replaceState(null,'',location.pathname)
  document.body.classList.add('web-welcome')
  document.getElementById('webChooseOther').hidden=!webDirectory
  document.getElementById('webOpen').focus()
@@ -19,6 +20,9 @@ function webStatus(message){
 document.getElementById('webOpen').addEventListener('click',()=>webDirectory?refresh():loadLibrary(true))
 document.getElementById('webChooseOther').addEventListener('click',()=>loadLibrary(true))
 document.getElementById('webHome').addEventListener('click',showWebWelcome)
+document.addEventListener('DOMContentLoaded',()=>{
+ if(new URLSearchParams(location.search).get('abrir')==='galeria')showWebGallery()
+})
 async function clearLegacyWebCache(){
  // Remove only the preview cache used by the earlier web release.
  try{
