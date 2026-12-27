@@ -1,0 +1,16 @@
+{
+  "name": "galeria-tauri",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle",
+    "bundle": "tauri build",
+    "sync": "node sync.cjs",
+    "test-app": "tauri build --debug --no-bundle",
+    "update": "node update.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

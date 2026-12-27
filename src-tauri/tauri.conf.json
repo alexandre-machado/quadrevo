@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Galeria",
+  "version": "0.1.0",
+  "identifier": "local.galeria.videos",
+  "build": {
+    "frontendDist": "../frontend"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Galeria",
+        "decorations": false,
+        "width": 1280,
+        "height": 820,
+        "minWidth": 480,
+        "minHeight": 360,
+        "contentProtected": true,
+        "incognito": true,
+        "devtools": false,
+        "browserAcceleratorKeys": false,
+        "additionalBrowserArgs": "--disable-features=HardwareMediaKeyHandling,MediaSessionService,GlobalMediaControls,msEdgeTranslate --disable-sync --disable-background-networking --no-first-run"
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      },
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost http://asset.localhost asset:; media-src 'self' blob: asset: http://asset.localhost; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}
+
