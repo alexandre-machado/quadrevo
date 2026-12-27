@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       expected_tenant_id:
-        description: 'ID do tenant exibido em Account settings → Tenants'
+        description: 'Tenant ID shown in Account settings → Tenants'
         required: false
         type: string
 
@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     steps:
       - name: Check product access without publishing
@@ -25,13 +26,13 @@ jobs:
           EXPECTED_TENANT_ID: ${{ inputs.expected_tenant_id }}
         run: |
           foreach ($name in @('TENANT_ID', 'SELLER_ID', 'CLIENT_ID', 'CLIENT_SECRET')) {
-            if (![Environment]::GetEnvironmentVariable($name)) { throw "Secret ausente: $name" }
+            if (![Environment]::GetEnvironmentVariable($name)) { throw "Missing secret: $name" }
           }
           if ($env:EXPECTED_TENANT_ID) {
             if ($env:TENANT_ID.Trim() -ine $env:EXPECTED_TENANT_ID.Trim()) {
-              throw 'O tenant do GitHub difere do tenant associado no Partner Center.'
+              throw 'The GitHub tenant differs from the tenant associated with Partner Center.'
             }
-            Write-Host 'O tenant do GitHub corresponde ao tenant associado.'
+            Write-Host 'The GitHub tenant matches the associated tenant.'
           }
           $token = Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$env:TENANT_ID/oauth2/token" -Body @{
             grant_type = 'client_credentials'
@@ -45,12 +46,5 @@ jobs:
           }
           $response = Invoke-RestMethod -Method Get -Uri 'https://manage.devcenter.microsoft.com/v1.0/my/applications/9N1R4FB7CQR9' -Headers @{ Authorization = "Bearer $($token.access_token)" } -SkipHttpErrorCheck -StatusCodeVariable storeStatus
           Write-Host "Store API HTTP $storeStatus"
-          if ($storeStatus -ne 200) {
-            $detail = "$($response.code) $($response.message) $($response.error.code) $($response.error.message)"
-            foreach ($value in @($env:CLIENT_SECRET, $token.access_token, $env:CLIENT_ID, $env:TENANT_ID, $env:SELLER_ID)) {
-              if ($value) { $detail = $detail.Replace($value, '[redacted]') }
-            }
-            Write-Host "Store API: $($detail.Substring(0, [Math]::Min(500, $detail.Length)))"
-          }
           if ($storeStatus -ne 200) { throw 'Could not query the Quadrevo product.' }
           Write-Host 'Product access verified. No publication was submitted.'
