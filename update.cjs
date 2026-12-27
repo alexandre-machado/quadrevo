@@ -12,4 +12,4 @@ if(result.status!==0)process.exit(result.status||1)
 const bin=process.platform==='win32'?'quadrevo.exe':'quadrevo'
 const target=path.join(root,process.platform==='win32'?'Quadrevo.exe':'Quadrevo')
 fs.copyFileSync(path.join(root,'src-tauri','target','debug',bin),target)
-console.log('Atualizado: '+target)
+console.log('Updated: '+target)

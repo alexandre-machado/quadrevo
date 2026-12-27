@@ -1,17 +1,13 @@
-# Materiais da Microsoft Store
+# Microsoft Store materials
 
-Os PNGs em `screenshots/` têm 1920 × 1080 pixels. A interface é renderizada a partir do HTML real do Quadrevo em Chrome, com uma biblioteca de demonstração e uma ponte IPC simulada. As imagens de demonstração são originais e geradas pelo script. Nenhum vídeo pessoal é usado.
+Screenshots in screenshots/ are 1920 x 1080. They render the actual Quadrevo HTML in Chrome with a demonstration library and simulated IPC bridge. The script generates original demonstration media.
 
-Em `logos/`, os arquivos `poster-720x1080.png` e `poster-1440x2160.png` são a arte vertical. Os arquivos `box-1080.png` e `box-2160.png` são a arte quadrada. Os arquivos `tile-71.png`, `tile-150.png` e `tile-300.png` são os ícones de exibição.
+In logos/, poster-720x1080.png and poster-1440x2160.png are portrait art. box-1080.png and box-2160.png are square art. The 71, 150, and 300 pixel tiles are Store display icons.
 
-Em `featured/`, as artes Super hero não contêm título. As artes Xbox key e Xbox titled contêm o nome Quadrevo na parte superior. A arte Xbox featured quadrada não contém título.
+In featured/, Super hero art has no title. Xbox key and titled hero art include the Quadrevo name at the top. Xbox featured square art has no title.
 
-A política de privacidade está em `privacy-policy.md`.
+The privacy policies are privacy-policy.md and privacy-policy.pt-BR.md. The en-US.json and pt-BR.json files contain internal listing text and screenshot captions.
 
-`pt-BR.json` reúne textos e legendas para a listagem. É um formato interno do projeto para integração futura com a API da Store.
+Run npm ci and npm run store:assets with Google Chrome installed to regenerate materials. The script uses FFmpeg to create temporary demonstration videos. Use npm run store:assets -- --art-only to regenerate only the artwork.
 
-Para regenerar os materiais, instale as dependências com `npm ci`, tenha o Google Chrome instalado e execute `npm run store:assets`. O script usa FFmpeg para gerar vídeos de demonstração temporários.
-
-Para regenerar apenas as artes, execute `npm run store:assets -- --art-only`.
-
-O workflow Microsoft Store disponibiliza estes arquivos no artefato `store-listing`. A publicação automática atual envia o pacote MSIX. A atualização automática de imagens e textos da listagem ainda precisa ser integrada à API de metadados da Store.
+The Microsoft Store workflow uploads these files as the store-listing artifact. Automated publication currently submits the MSIX package. Updating listing images and text through the Store metadata API remains a separate integration.

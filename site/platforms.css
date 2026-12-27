@@ -9,3 +9,5 @@
 .platform-grid a:focus-visible{outline:2px solid #b4aaff;outline-offset:4px}
 .platform-grid .checksum{font-size:.8rem;margin-top:8px;font-weight:500}
 @media(max-width:760px){.platform-grid{grid-template-columns:1fr}.platforms{padding-bottom:36px}}
+.site-nav{display:flex;align-items:center;gap:16px}
+.site-nav .languageSelect{font:inherit;font-size:12px;max-width:110px;padding:5px 8px;border:1px solid #363c49;border-radius:999px;background:#151820;color:#f1f3f7}

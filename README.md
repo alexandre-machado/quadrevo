@@ -1,56 +1,56 @@
 # Quadrevo
 
-Galeria multiplataforma de vídeos locais, construída com Tauri 2 e Rust.
+A cross-platform local video gallery built with Tauri 2 and Rust. The web edition keeps video data in the selected folder.
 
-## Executar
+## Run
 
-No Windows, abra Quadrevo.exe. Para escolher uma biblioteca apenas nesta execução, use `Quadrevo.exe --library "E:\Videos"`.
+On Windows, open Quadrevo.exe. To select a library for one session, use Quadrevo.exe --library "E:\Videos".
 
-A biblioteca permanece fora do aplicativo. Use **Escolher pasta** para selecionar vídeos. As configurações são armazenadas no diretório de configuração do sistema. O cache novo fica em `.quadrevo-cache` na biblioteca. Bibliotecas com `.galeria-cache` continuam usando o cache existente.
+Choose a folder to browse its videos. Settings are stored in the system application configuration directory. The cache is stored in .quadrevo-cache inside the library. Existing .galeria-cache folders remain supported.
 
-## Compilar
+The website offers the browser edition, a Windows executable, and the Microsoft Store product. The standalone executable requires WebView2 and is currently unsigned.
 
-Instale Node.js, Rust e os pré-requisitos do Tauri 2 para seu sistema. Execute `npm ci` e `npm run build` para gerar o executável de produção sem instalador. Use `npm run bundle` para gerar os pacotes da plataforma. `npm run dev` inicia o ambiente de desenvolvimento.
+## Build
 
-No Windows, `npm run update` compila a versão de teste e copia o executável para Quadrevo.exe. Feche o aplicativo antes de substituir o arquivo.
+Install Node.js, Rust, and the Tauri 2 prerequisites for your platform. Run npm ci followed by npm run build to create the release executable without an installer. Use npm run bundle for platform packages or npm run dev for development. The Tauri launcher locates Cargo in the standard Rust installation directory if it is missing from PATH.
 
-## Interface e marca
+On Windows, npm run update builds the debug executable and copies it to Quadrevo.exe. Close the app before replacing it.
 
-A interface mantida está em `frontend/index.html`, com o tema em `frontend/theme.css` e o adaptador nativo em `frontend/native.js`. O tema acompanha a preferência clara ou escura do sistema. A fonte Manrope é distribuída sob a licença em `frontend/fonts/OFL-Manrope.txt`.
+## Interface and localization
 
-O ícone original está em `quadrevo-icon.svg`. Para regenerar os ícones do Tauri, execute `npx tauri icon quadrevo-icon.svg`.
+The shared interface is in frontend/index.html, with theme styles in frontend/theme.css and the native bridge in frontend/native.js. The browser adapter is in site/web-native.js. The interface detects English or Portuguese from the system/browser language and falls back to English. Users can override the language in the language menu. The preference is stored on the device.
 
-O backend em `src-tauri/src/main.rs` controla a varredura, o acesso aos vídeos e o cache. Verifique reprodução, navegação, miniaturas e áudio em cada plataforma.
+The Manrope font license is in frontend/fonts/OFL-Manrope.txt. The original icon is quadrevo-icon.svg. Regenerate Tauri icons with npx tauri icon quadrevo-icon.svg.
+
+The Rust backend in src-tauri/src/main.rs handles scanning, file access, and caching. See [maintenance notes](docs/maintenance.md) for the thumbnail queue and player internals.
+
+## Website
+
+Run node scripts/build-website.cjs after building the Windows executable to generate artifacts/website. Run node scripts/test-website.cjs for the browser integration test. The Cloudflare workflow builds the Windows executable, deploys the website, and verifies its SHA-256 checksum. Configure the Cloudflare account ID and API token in GitHub Actions secrets.
+
+The Validate Quadrevo workflow runs on pull requests and pushes to main. It installs dependencies, builds the Windows app, and runs the browser, localization, download checksum, and privacy checks. Run npm run test:web locally after building.
 
 ## Microsoft Store (Windows)
 
-Os artefatos da Store ficam em `artifacts/`. Os materiais da listagem versionados estão em `artifacts/store-listing/` e os pacotes MSIX gerados ficam em `artifacts/store/`, fora do Git.
+Store listing materials are in artifacts/store-listing/. Generated MSIX packages are stored under artifacts/store/ and are excluded from Git.
 
-O projeto gera um pacote MSIX com MakeAppx, incluído no Windows SDK. Instale o SDK e mantenha Node.js e Rust disponíveis.
+Install the Windows SDK for MakeAppx, along with Node.js and Rust. Run npm run store:dev for a test package with a temporary identity. The _DEV package must not be submitted to the Store.
 
-Para testar o empacotamento com uma identidade provisória, execute `npm run store:dev`. O pacote fica em `artifacts/store/development` com o sufixo `_DEV`. Ele não deve ser enviado à Store.
+After reserving the name in Partner Center, copy store/identity.example.json to store/identity.local.json. Set name, publisher, and publisherDisplayName to the exact product identity values. The local file is excluded from Git.
 
-Após reservar o nome no Partner Center, copie `store/identity.example.json` para `store/identity.local.json`. Preencha `name`, `publisher` e `publisherDisplayName` com os valores exatos da identidade do produto no Partner Center. O arquivo local fica fora do Git.
+Run npm run store:build to generate the submission package. The version comes from src-tauri/tauri.conf.json. The final MSIX revision is zero. Increment the app version for each release. Microsoft signs Store-distributed packages. Local MSIX installation requires a trusted certificate matching the publisher.
 
-Execute `npm run store:build` para compilar e gerar o MSIX de envio. A versão vem de `src-tauri/tauri.conf.json`. A revisão final do MSIX é zero. A cada atualização publicada, aumente a versão do aplicativo.
+The app uses WebView2 and full-trust desktop execution. Explain the need for runFullTrust during certification. Complete the product listing and certification in Partner Center.
 
-O pacote de envio é gerado sem assinatura local. A Microsoft assina os pacotes distribuídos pela Store. Para instalar um MSIX localmente, será necessário assiná-lo com um certificado confiável cujo assunto corresponda ao Publisher.
-
-O aplicativo usa WebView2 e execução desktop com confiança total. Verifique a disponibilidade do runtime WebView2 no Windows de teste e informe a necessidade de `runFullTrust` durante a certificação. A publicação exige concluir a ficha do produto e a certificação no Partner Center.
-
-Referências [requisitos MSIX](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements) e [checklist da Store](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist).
+See [MSIX requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements) and the [Store checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist).
 
 ### GitHub Actions
 
-O workflow `Microsoft Store` gera o MSIX e publica atualizações ao enviar uma tag `vX.Y.Z` que corresponda à versão do Tauri. Também pode ser executado manualmente em **Actions**, com publicação desativada por padrão. O produto é `9N1R4FB7CQR9`.
+The Microsoft Store workflow builds MSIX packages and publishes updates for tags matching the Tauri version, such as v0.1.1. Manual runs default to no publication. The product ID is 9N1R4FB7CQR9.
 
-Uma execução manual sem identidade configurada gera somente um pacote `_DEV` para testar a compilação. Esse pacote não serve para envio à Store.
+1. In Partner Center, obtain the product identity. Set GitHub Actions variables STORE_PACKAGE_NAME, STORE_PUBLISHER, and STORE_PUBLISHER_DISPLAY_NAME to the exact values.
+2. Run Actions > Microsoft Store > Run workflow with publication disabled. Download store-msix and complete the first submission in Partner Center. Automated updates require an already published product.
+3. Associate a Microsoft Entra tenant and application with Partner Center as described in the [Microsoft documentation](https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/github-actions?tabs=msix). Grant the required submission role.
+4. Configure GitHub Actions secrets MSSTORE_TENANT_ID, MSSTORE_SELLER_ID, MSSTORE_CLIENT_ID, and MSSTORE_CLIENT_SECRET. Keep the secret value in secret storage only.
 
-Antes do primeiro deploy
-
-1. No Partner Center, obtenha os dados em **Product identity**. Configure em **GitHub → Settings → Secrets and variables → Actions → Variables** os valores `STORE_PACKAGE_NAME`, `STORE_PUBLISHER` e `STORE_PUBLISHER_DISPLAY_NAME`, exatamente como aparecem no Partner Center.
-2. Gere o primeiro pacote com **Actions → Microsoft Store → Run workflow**, mantendo a publicação desativada. Baixe o artefato `store-msix` e conclua a primeira submissão no Partner Center. A automação de atualização exige que o produto já esteja publicado.
-3. Associe um tenant e uma aplicação Microsoft Entra ao Partner Center, conforme a [documentação da Microsoft](https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/github-actions?tabs=msix). A aplicação precisa de acesso às submissões com a função indicada pela Microsoft.
-4. Em **GitHub → Settings → Secrets and variables → Actions → Secrets**, configure `MSSTORE_TENANT_ID`, `MSSTORE_SELLER_ID`, `MSSTORE_CLIENT_ID` e `MSSTORE_CLIENT_SECRET`. Guarde o valor do segredo somente no armazenamento de secrets.
-
-Depois, atualize as versões do projeto e envie a tag correspondente, por exemplo `v0.1.1`. O workflow bloqueia a publicação se houver uma submissão pendente, para preservar alterações em rascunho. A Microsoft documenta esse fluxo de automação para produtos gratuitos.
+The workflow stops if a submission is pending so that draft changes are preserved.

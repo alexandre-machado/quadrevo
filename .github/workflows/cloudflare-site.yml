@@ -12,6 +12,7 @@ on:
       - 'frontend/theme.css'
       - 'frontend/fonts/**'
       - 'frontend/native.js'
+      - 'frontend/i18n.js'
       - 'src-tauri/**'
       - 'package.json'
       - 'package-lock.json'

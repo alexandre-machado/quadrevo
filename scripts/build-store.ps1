@@ -31,7 +31,7 @@ try {
         }
         foreach ($value in @($identity.name, $identity.publisher, $identity.publisherDisplayName)) {
             if ([string]::IsNullOrWhiteSpace($value) -or $value -match 'REPLACE_') {
-                throw 'As variáveis de identidade do Partner Center estão incompletas.'
+                throw 'Partner Center identity variables are incomplete.'
             }
         }
     } else {
@@ -42,40 +42,40 @@ try {
         $identity = Get-Content -LiteralPath $identityPath -Raw | ConvertFrom-Json
         foreach ($value in @($identity.name, $identity.publisher, $identity.publisherDisplayName)) {
             if ([string]::IsNullOrWhiteSpace($value) -or $value -match 'REPLACE_') {
-                throw 'A identidade oficial do Partner Center está incompleta.'
+                throw 'The official Partner Center identity is incomplete.'
             }
         }
     }
     $config = Get-Content -LiteralPath 'src-tauri/tauri.conf.json' -Raw | ConvertFrom-Json
     if ($config.version -notmatch '^(\d+)\.(\d+)\.(\d+)$') {
-        throw 'A versão Tauri deve ter três componentes numéricos para MSIX.'
+        throw 'The Tauri version must have three numeric components for MSIX.'
     }
     $parts = @($Matches[1], $Matches[2], $Matches[3])
     foreach ($part in $parts) {
-        if ([long]$part -gt 65535) { throw 'Cada componente da versão deve estar entre 0 e 65535.' }
+        if ([long]$part -gt 65535) { throw 'Each version component must be between 0 and 65535.' }
     }
     $version = ($parts -join '.') + '.0'
 
     if (!$SkipBuild) {
         $env:Path = (Join-Path $env:USERPROFILE '.cargo\bin') + ';' + $env:Path
         & npm run build
-        if ($LASTEXITCODE -ne 0) { throw 'A compilação do Quadrevo falhou.' }
+        if ($LASTEXITCODE -ne 0) { throw 'The Quadrevo build failed.' }
     }
     $exe = Join-Path $root 'src-tauri/target/release/quadrevo.exe'
-    if (!(Test-Path -LiteralPath $exe)) { throw 'Executável de produção não encontrado.' }
+    if (!(Test-Path -LiteralPath $exe)) { throw 'Release executable not found.' }
     $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($exe))
     try {
         $reader.BaseStream.Position = 0x3c
         $peOffset = $reader.ReadInt32()
         $reader.BaseStream.Position = $peOffset
-        if ($reader.ReadUInt32() -ne 0x4550) { throw 'Executável PE inválido.' }
+        if ($reader.ReadUInt32() -ne 0x4550) { throw 'Invalid PE executable.' }
         $machine = $reader.ReadUInt16()
     } finally { $reader.Dispose() }
     $architecture = switch ($machine) {
         0x8664 { 'x64' }
         0xAA64 { 'arm64' }
         0x014c { 'x86' }
-        default { throw 'Arquitetura PE não suportada.' }
+        default { throw 'Unsupported PE architecture.' }
     }
 
     $output = Join-Path $root 'artifacts/store'
@@ -119,9 +119,9 @@ try {
     $suffix = if ($Development) { '_DEV' } else { '' }
     $package = Join-Path $output ("Quadrevo_${version}_${architecture}${suffix}.msix")
     & $makeAppx pack /d $stage /p $package /o
-    if ($LASTEXITCODE -ne 0) { throw 'MakeAppx não conseguiu gerar o pacote.' }
+    if ($LASTEXITCODE -ne 0) { throw 'MakeAppx could not generate the package.' }
     Write-Host "Pacote MSIX gerado em $package"
-    if ($Development) { Write-Warning 'Pacote de teste com identidade provisória. Não envie à Store.' }
+    if ($Development) { Write-Warning 'Test package with a temporary identity. Do not submit it to the Store.' }
 } finally {
     Pop-Location
 }

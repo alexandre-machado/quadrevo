@@ -100,14 +100,14 @@ function artwork(w, h, portrait) {
 }
 
 const scenes = [
-  ['Horizonte mineral', 'Paisagens', '#e99c72', '#78417d', '#27345b', 0],
-  ['Órbita violeta', 'Estudos visuais', '#b78bff', '#5640ad', '#171b42', 1],
-  ['Maré noturna', 'Paisagens', '#3ae1cd', '#176e9d', '#10294d', 2],
-  ['Dunas de cobre', 'Paisagens', '#ffbe70', '#bd5f48', '#632d49', 0],
-  ['Prisma solar', 'Estudos visuais', '#ffe388', '#f4776a', '#783c99', 3],
-  ['Cidade em camadas', 'Arquitetura', '#8fe7fb', '#467ea9', '#263355', 4],
-  ['Aurora polar', 'Paisagens', '#8af5b9', '#269d9d', '#253d72', 2],
-  ['Ecos de vidro', 'Estudos visuais', '#ff9bc9', '#9951be', '#362b70', 1],
+  ['Mineral Horizon', 'Landscapes', '#e99c72', '#78417d', '#27345b', 0],
+  ['Violet Orbit', 'Visual Studies', '#b78bff', '#5640ad', '#171b42', 1],
+  ['Night Tide', 'Landscapes', '#3ae1cd', '#176e9d', '#10294d', 2],
+  ['Copper Dunes', 'Landscapes', '#ffbe70', '#bd5f48', '#632d49', 0],
+  ['Solar Prism', 'Visual Studies', '#ffe388', '#f4776a', '#783c99', 3],
+  ['Layered City', 'Architecture', '#8fe7fb', '#467ea9', '#263355', 4],
+  ['Polar Aurora', 'Landscapes', '#8af5b9', '#269d9d', '#253d72', 2],
+  ['Glass Echoes', 'Visual Studies', '#ff9bc9', '#9951be', '#362b70', 1],
 ]
 function scene(s) {
   const [, , a, b, c, type] = s
@@ -212,7 +212,7 @@ async function main() {
   let browser
   try {
     browser = await chromium.launch({ channel: 'chrome', headless: true })
-    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, colorScheme: 'dark' })
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, colorScheme: 'dark', locale: 'pt-BR' })
     await page.addInitScript(() => {
       window.__TAURI__ = { core: {
         convertFileSrc: p => p,
@@ -226,7 +226,7 @@ async function main() {
     await page.goto('http://127.0.0.1:' + server.address().port)
     await page.waitForFunction(() => document.querySelectorAll('main button video[poster]').length === 8)
     await page.evaluate(() => document.fonts.ready)
-    await page.locator('#stage').filter({ hasText: 'JPEGs concluídos' }).waitFor()
+    await page.waitForFunction(() => document.querySelector('#stage').textContent.includes('JPEGs completed') || document.querySelector('#stage').textContent.includes('JPEGs concluídos'))
     const shot = name => page.screenshot({ path: path.join(output, 'screenshots', name + '.png') })
     await shot('01-galeria')
     await page.locator('main button').first().click()
@@ -234,7 +234,7 @@ async function main() {
     await page.waitForFunction(() => document.querySelector('#player').readyState >= 2)
     await shot('02-reprodutor')
     await page.locator('#closePlayer').click()
-    await page.locator('#query').fill('Paisagens')
+    await page.locator('#query').fill('Landscapes')
     await page.waitForFunction(() => document.querySelectorAll('main button video[poster]').length === 4)
     await shot('03-busca')
     await page.locator('#query').fill('')

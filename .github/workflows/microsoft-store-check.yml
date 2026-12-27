@@ -40,8 +40,8 @@ jobs:
             resource = 'https://manage.devcenter.microsoft.com'
           } -SkipHttpErrorCheck -StatusCodeVariable tokenStatus
           if ($tokenStatus -ne 200) {
-            Write-Host "OAuth HTTP $tokenStatus; códigos Microsoft $($token.error_codes -join ',')"
-            throw 'Falha na autenticação do Microsoft Entra.'
+            Write-Host "OAuth HTTP $tokenStatus; Microsoft codes $($token.error_codes -join ',')"
+            throw 'Microsoft Entra authentication failed.'
           }
           $response = Invoke-RestMethod -Method Get -Uri 'https://manage.devcenter.microsoft.com/v1.0/my/applications/9N1R4FB7CQR9' -Headers @{ Authorization = "Bearer $($token.access_token)" } -SkipHttpErrorCheck -StatusCodeVariable storeStatus
           Write-Host "Store API HTTP $storeStatus"
@@ -52,5 +52,5 @@ jobs:
             }
             Write-Host "Store API: $($detail.Substring(0, [Math]::Min(500, $detail.Length)))"
           }
-          if ($storeStatus -ne 200) { throw 'Não foi possível consultar o produto Quadrevo.' }
-          Write-Host 'Acesso ao produto verificado. Nenhuma publicação foi enviada.'
+          if ($storeStatus -ne 200) { throw 'Could not query the Quadrevo product.' }
+          Write-Host 'Product access verified. No publication was submitted.'

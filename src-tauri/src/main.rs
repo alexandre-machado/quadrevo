@@ -128,18 +128,18 @@ async fn library(
     let root = if let Some(value) = folder_path {
         let path = PathBuf::from(value);
         if !path.is_absolute() || !path.is_dir() {
-            return Err("Pasta inválida".into());
+            return Err("Invalid folder".into());
         }
         path
     } else if choose {
         let owner = app
             .get_webview_window("main")
-            .ok_or("Janela indisponível")?;
+            .ok_or("Window unavailable")?;
         let Some(folder) = app
             .dialog()
             .file()
             .set_parent(&owner)
-            .set_title("Escolher pasta de vídeos")
+            .set_title("Choose video folder")
             .blocking_pick_folder()
         else {
             return Ok(None);
@@ -195,7 +195,7 @@ async fn read_video(
     length: usize,
 ) -> Result<tauri::ipc::Response> {
     if length > 64 * 1024 * 1024 {
-        return Err("Bloco muito grande".into());
+        return Err("Block too large".into());
     }
     let path = state
         .read()
@@ -203,7 +203,7 @@ async fn read_video(
         .files
         .get(id)
         .cloned()
-        .ok_or("Vídeo indisponível")?;
+        .ok_or("Video unavailable")?;
     let mut file = File::open(path).map_err(|e| e.to_string())?;
     file.seek(SeekFrom::Start(start))
         .map_err(|e| e.to_string())?;
@@ -225,20 +225,20 @@ fn cache_dir(state: &RwLock<Library>) -> Result<PathBuf> {
     let current = state.read().map_err(|e| e.to_string())?;
     let root = &current.root;
     if root.as_os_str().is_empty() {
-        return Err("Pasta indisponível".into());
+        return Err("Folder unavailable".into());
     }
     Ok(video_cache_dir(root))
 }
 
 fn cache_file(state: &RwLock<Library>, name: &str) -> Result<PathBuf> {
     let Some((hash, ext)) = name.split_once('.') else {
-        return Err("Nome inválido".into());
+        return Err("Invalid name".into());
     };
     if hash.len() != 64
         || !hash.bytes().all(|v| v.is_ascii_hexdigit())
         || !matches!(ext, "jpg" | "gif" | "json")
     {
-        return Err("Nome inválido".into());
+        return Err("Invalid name".into());
     }
     Ok(cache_dir(state)?.join(name))
 }
@@ -289,7 +289,7 @@ fn write_cache(state: State<'_, RwLock<Library>>, request: tauri::ipc::Request<'
         .and_then(|v| v.to_str().ok())
         .ok_or("Nome ausente")?;
     let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
-        return Err("Dados inválidos".into());
+        return Err("Invalid data".into());
     };
     let path = cache_file(&state, name)?;
     let temp = path.with_extension(format!("{}.tmp", std::process::id()));
@@ -300,13 +300,13 @@ fn write_cache(state: State<'_, RwLock<Library>>, request: tauri::ipc::Request<'
 #[tauri::command]
 fn delete_video(state: State<'_, RwLock<Library>>, id: usize, cache_names: Vec<String>) -> Result<Vec<String>> {
     let library = state.read().map_err(|e| e.to_string())?;
-    let path = library.files.get(id).ok_or("Vídeo indisponível")?;
+    let path = library.files.get(id).ok_or("Video unavailable")?;
     let cache_paths = cache_names.iter()
         .map(|name| {
-            let (hash, ext) = name.split_once('.').ok_or("Nome inválido")?;
+            let (hash, ext) = name.split_once('.').ok_or("Invalid name")?;
             if hash.len() != 64 || !hash.bytes().all(|v| v.is_ascii_hexdigit())
                 || !matches!(ext, "jpg" | "gif" | "json") {
-                return Err("Nome inválido".to_string());
+                return Err("Invalid name".to_string());
             }
             Ok(video_cache_dir(&library.root).join(name))
         })
@@ -352,7 +352,7 @@ fn save_window_layout(window: &WebviewWindow) -> Result<()> {
         maximized: window.is_maximized().map_err(|e| e.to_string())?,
     };
     let path = layout_path(window.app_handle(), "window.json")?;
-    fs::create_dir_all(path.parent().ok_or("Configuração inválida")?).map_err(|e| e.to_string())?;
+    fs::create_dir_all(path.parent().ok_or("Invalid configuration")?).map_err(|e| e.to_string())?;
     fs::write(path, serde_json::to_vec(&layout).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())
 }
@@ -394,9 +394,25 @@ fn display_preferences(app: AppHandle) -> Result<Option<DisplayPreferences>> {
 #[tauri::command]
 fn save_display_preferences(app: AppHandle, preferences: DisplayPreferences) -> Result<()> {
     let path = layout_path(&app, "display.json")?;
-    fs::create_dir_all(path.parent().ok_or("Configuração inválida")?).map_err(|e| e.to_string())?;
+    fs::create_dir_all(path.parent().ok_or("Invalid configuration")?).map_err(|e| e.to_string())?;
     fs::write(path, serde_json::to_vec(&preferences).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn language_preference(app: AppHandle) -> Result<Option<String>> {
+    let path = layout_path(&app, "language.txt")?;
+    Ok(fs::read_to_string(path).ok().filter(|value| matches!(value.as_str(), "auto" | "en-US" | "pt-BR")))
+}
+
+#[tauri::command]
+fn save_language_preference(app: AppHandle, language: String) -> Result<()> {
+    if !matches!(language.as_str(), "auto" | "en-US" | "pt-BR") {
+        return Err("Invalid language".into());
+    }
+    let path = layout_path(&app, "language.txt")?;
+    fs::create_dir_all(path.parent().ok_or("Invalid configuration")?).map_err(|e| e.to_string())?;
+    fs::write(path, language).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -412,7 +428,7 @@ fn window_action(window: WebviewWindow, action: String) -> Result<()> {
             }
         }
         "close" => window.close(),
-        _ => return Err("Ação de janela inválida".into()),
+        _ => return Err("Invalid window action".into()),
     };
     result.map_err(|e| e.to_string())
 }
@@ -436,7 +452,7 @@ fn resize_window(window: tauri::Window, edge: String) -> Result<()> {
         "nw" => tauri_runtime::ResizeDirection::NorthWest,
         "se" => tauri_runtime::ResizeDirection::SouthEast,
         "sw" => tauri_runtime::ResizeDirection::SouthWest,
-        _ => return Err("Borda inválida".into()),
+        _ => return Err("Invalid edge".into()),
     };
     window.start_resize_dragging(direction).map_err(|e| e.to_string())
 }
@@ -461,6 +477,8 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             display_preferences,
             save_display_preferences,
+            language_preference,
+            save_language_preference,
             window_action,
             window_is_maximized,
             resize_window,

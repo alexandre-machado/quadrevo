@@ -7,6 +7,8 @@
     "build": "node scripts/run-tauri.cjs build --no-bundle",
     "bundle": "node scripts/run-tauri.cjs build",
     "test-app": "node scripts/run-tauri.cjs build --debug --no-bundle",
+    "test:web": "node scripts/test-website.cjs",
+    "test:localization": "node scripts/check-localization.cjs",
     "update": "node update.cjs",
     "store:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-store.ps1 -Development",
     "store:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-store.ps1",

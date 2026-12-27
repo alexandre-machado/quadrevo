@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quadrevo</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrevo</title><script src="i18n.js"></script>
 <style>
 :root{
  color-scheme:dark;
@@ -185,41 +185,41 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
 <link rel="stylesheet" href="theme.css">
 <div id="windowBar">
  <div id="windowDrag"><svg class="brandMark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14v15a5 5 0 0 0 5 5h16" fill="none" stroke="#7964f5" stroke-width="3" stroke-linecap="round"/><rect x="12" y="6" width="24" height="21" rx="5" fill="#a394ff"/><path d="M21 11l9 5.5-9 5.5z" fill="#18172b"/></svg><span>Quadrevo</span></div>
- <div id="windowButtons">
-  <button id="windowMinimize" aria-label="Minimizar" title="Minimizar">&#x2212;</button>
-  <button id="windowMaximize" aria-label="Maximizar ou restaurar" title="Maximizar ou restaurar">&#x25a1;</button>
-  <button id="windowClose" aria-label="Fechar janela" title="Fechar">&#x00d7;</button>
+ <select class="languageSelect" data-language aria-label="Language"><option value="auto">Automatic</option><option value="en-US">English</option><option value="pt-BR">Português</option></select><div id="windowButtons">
+  <button id="windowMinimize" aria-label="Minimize" title="Minimize">&#x2212;</button>
+  <button id="windowMaximize" aria-label="Maximize or restore" title="Maximize or restore">&#x25a1;</button>
+  <button id="windowClose" aria-label="Close janela" title="Close">&#x00d7;</button>
  </div>
 </div>
 <div id="appContent">
 <header id="galleryHeader">
  <div class="galleryTopRow">
- <div class="galleryHeading"><output id="count">Selecione uma pasta</output></div>
+ <div class="galleryHeading"><output id="count">Select a folder</output></div>
   <div class="galleryPrimary">
-  <button id="chooseFolder" type="button" aria-label="Escolher pasta" title="Escolher pasta"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
-  <button id="refreshFolder" type="button" aria-label="Atualizar" title="Atualizar"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7.5 7.5 0 0 1 13-2L20 12M4 12l1.5 5a7.5 7.5 0 0 0 13-2"/></svg></button>
-  <button id="removeFolder" type="button" aria-label="Remover pasta da galeria" title="Remover pasta da galeria e voltar ao início" hidden><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 13h6"/></svg></button>
+  <button id="chooseFolder" type="button" aria-label="Choose folder" title="Choose folder"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+  <button id="refreshFolder" type="button" aria-label="Refresh" title="Refresh"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7.5 7.5 0 0 1 13-2L20 12M4 12l1.5 5a7.5 7.5 0 0 0 13-2"/></svg></button>
+  <button id="removeFolder" type="button" aria-label="Remove folder from gallery" title="Remove folder from gallery and return home" hidden><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 13h6"/></svg></button>
   </div>
  </div>
  <div class="galleryFilters">
-  <label class="searchField"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" aria-label="Buscar por nome ou pasta" placeholder="Buscar por nome ou pasta"></label>
-  <label class="sortField"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15M4 12h11M4 17h7"/></svg><select id="order" aria-label="Ordenar vídeos"><option value="recent">Mais recentes primeiro</option><option value="old">Mais antigos primeiro</option><option value="az">Nome de A a Z</option><option value="za">Nome de Z a A</option><option value="large">Maior tamanho primeiro</option><option value="small">Menor tamanho primeiro</option></select></label>
+  <label class="searchField"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="query" aria-label="Search by name or folder" placeholder="Search by name or folder"></label>
+  <label class="sortField"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15M4 12h11M4 17h7"/></svg><select id="order" aria-label="Sort videos"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="az">Name A to Z</option><option value="za">Name Z to A</option><option value="large">Largest first</option><option value="small">Smallest first</option></select></label>
  </div>
- <form id="pathPanel" hidden><input id="folderInput" aria-label="Caminho da pasta" placeholder="Caminho completo da pasta" required autocomplete="off" spellcheck="false"><button type="submit">Abrir caminho</button><button type="button" id="browseFolder">Procurar…</button></form>
- <section id="activity" aria-label="Atividade do cache">
+ <form id="pathPanel" hidden><input id="folderInput" aria-label="Folder path" placeholder="Full folder path" required autocomplete="off" spellcheck="false"><button type="submit">Open path</button><button type="button" id="browseFolder">Browse…</button></form>
+ <section id="activity" aria-label="Cache activity">
  <div class="activityHeading">
-  <div class="activityStatus"><span class="statusDot" aria-hidden="true"></span><b id="stage">Aguardando autorização</b></div>
+  <div class="activityStatus"><span class="statusDot" aria-hidden="true"></span><b id="stage">Waiting for permission</b></div>
   <output id="stats"></output>
  </div>
- <progress id="bar" value="0" max="1" aria-label="JPEGs verificados"></progress>
- <output id="gifState">GIFs sob demanda ao passar o mouse</output>
+ <progress id="bar" value="0" max="1" aria-label="JPEGs checked"></progress>
+ <output id="gifState">GIFs on demand when hovering</output>
 </section>
 </header>
 <main></main>
 </div>
-<dialog><div id="playerHeading"><span id="titleText"></span><button id="closePlayer" aria-label="Fechar">Fechar</button></div><div id="screen">
+<dialog><div id="playerHeading"><span id="titleText"></span><button id="closePlayer" aria-label="Close">Close</button></div><div id="screen">
  <div id="videoFrame">
- <video playsinline id="player" tabindex="0" aria-label="Vídeo"></video>
+ <video playsinline id="player" tabindex="0" aria-label="Video"></video>
  <output id="playbackFeedback" hidden aria-hidden="true"></output>
 
 </div>
@@ -227,21 +227,21 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
 
  <div id="controls">
   <div id="timeline">
-   <input type="range" id="seekBar" min="0" max="1" step="0.01" value="0" aria-label="Posição do vídeo">
+   <input type="range" id="seekBar" min="0" max="1" step="0.01" value="0" aria-label="Video position">
    <button type="button" id="tip" hidden><video id="thumb" muted playsinline preload="metadata"></video><span id="stamp"></span></button>
   </div>
 
   <div id="transport">
-   <button id="playButton" aria-label="Reproduzir" title="Reproduzir">▶</button>
-   <button id="muteButton" aria-label="Silenciar" title="Silenciar">🔊</button>
+   <button id="playButton" aria-label="Play" title="Play">▶</button>
+   <button id="muteButton" aria-label="Mute" title="Mute">🔊</button>
    <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
-   <button id="boostButton" title="Reforço de volume" aria-label="Reforço de volume">1×</button>
+   <button id="boostButton" title="Volume boost" aria-label="Volume boost">1×</button>
    <output id="clock">00:00:00 / —</output>
-   <button id="deleteVideo" type="button">Excluir vídeo</button>
-   <button id="fullButton" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+   <button id="deleteVideo" type="button">Delete video</button>
+   <button id="fullButton" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
   </div>
   <footer>
-   <button id="previousVideo">Anterior</button>
+   <button id="previousVideo">Previous</button>
    <div id="details">
     <output id="fileInfo"></output>
     <div class="metadataRow">
@@ -249,67 +249,18 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
     </div>
     <output id="audioStatus" hidden role="status"></output>
    </div>
-   <button id="nextVideo">Próximo</button>
+   <button id="nextVideo">Next</button>
   </footer>
  </div>
 </div></dialog>
 <dialog id="deleteDialog">
- <h2>Excluir vídeo?</h2>
+ <h2>Delete video?</h2>
  <p id="deleteDescription"></p>
  <p id="deleteError" role="alert"></p>
- <footer><button id="cancelDelete">Cancelar</button><button id="confirmDelete">Excluir do disco</button></footer>
+ <footer><button id="cancelDelete">Cancel</button><button id="confirmDelete">Delete from disk</button></footer>
 </dialog>
 
-<!--
-Manutenção do Quadrevo
-Arquivo único em HTML, CSS e JavaScript. initialPaths é uma lista inicial estática.
-Escolher pasta ou Atualizar usa File System Access para ler subpastas e gravar
-em .quadrevo-cache ou no cache anterior .galeria-cache. A pasta lembrada e o cache alternativo usam IndexedDB.
-Para capturar quadros, use arquivos autorizados e URLs de Blob. file:// pode
-bloquear a leitura do canvas. A chave inclui caminho, tamanho e modificação.
-display inicia buildPosters para a coleção inteira. indexCache cruza os nomes
-do disco e as chaves do IndexedDB em lote. A fila de geração é
-independente da busca. A fila pausa durante a rolagem e retoma sem perder a posição.
-nextPoster escolhe o cartão sob o cursor, depois os visíveis e então o restante.
-Até duas capturas independentes são iniciadas após a pausa. Cada tarefa retira
-um arquivo da fila antes de aguardar a leitura. Uma nova varredura espera as
-tarefas anteriores terminarem para respeitar o limite global de duas capturas.
-posterBatch invalida uma varredura antiga. O scroll cancela o preview sob o cursor.
-A codificação dos quadros de GIF usa um Web Worker local por captura.
-O Worker recebe pixels transferíveis e termina ao finalizar. Se indisponível,
-a codificação volta à página. A captura de JPEG não inicia Worker.
-capture gera JPEG 480x270 aos 12% ou GIF 240x135 a 8 fps.
-previewSegments percorre o vídeo em passos de 10%, exibindo cada trecho por até 1 s.
-O vídeo e o GIF usam a mesma sequência. A versão da chave do GIF evita
-reutilizar animações antigas. A chave do JPEG permanece independente.
-O hover sempre inicia o preview pelo vídeo. O GIF é gerado em paralelo e serve
-como alternativa se o vídeo falhar ou demorar mais de 2,5 s. ImageDecoder e
-canvas exibem os quadros a 8 fps. session invalida respostas antigas.
-Falhas de JPEG são tentadas na próxima varredura. GIFs com falha são registrados
-em localStorage e recriados após os JPEGs. Remova a marca só após salvar.
-O rodapé de screen reúne tamanho, duração, faixas e avisos.
-O player usa controles próprios dentro de screen, sem o atributo controls.
-Espaço alterna reprodução, M silencia e as setas verticais ajustam o volume.
-A miniatura é um botão dentro de timeline. O movimento sobre ela ou sobre a barra
-usa a mesma posição horizontal relativa ao seletor. Só o evento de saída da região
-inteira a oculta. O clique busca seekTarget sem mudar o estado de reprodução.
-A barra da modal usa thumb, um segundo vídeo com a mesma URL do player.
-Ao trocar ou fechar, libere thumb antes de revogar a URL do player.
-initialAudio, initialSizes e initialDates acompanham initialPaths na mesma ordem. Após autorização, use File.size.
-A duração vem dos metadados do player e é atualizada a cada troca de vídeo.
-A tela cheia usa o contêiner screen para incluir o aviso de salto. F alterna a tela cheia.
-Se o navegador negar o pedido, a classe expanded ocupa a janela inteira.
-Setas na modal usam jumpVideo em captura para evitar o salto nativo duplicado.
-O passo cresce 10 s por repetição em até 450 ms, limitado a 60 s.
-O reforço de volume usa Web Audio apenas para arquivos autorizados via Blob.
-O ganho volta a 1× ao trocar de vídeo. O compressor limita picos.
-AC-3 em MP4 usa @audio/decode-ac3 incorporado no HTML. ac3Track lê as tabelas
-de amostras e decodeAc3Block processa blocos de dois segundos, sem conversão
-no disco. A reprodução alternativa exige File autorizado e segue o player.
-checkAudio registra os bytes de áudio decodificados quando disponíveis.
-Diagnóstico no console com [Quadrevo]. Confira a conclusão da fila, uma leitura
-do disco após recarregar, hover rápido, busca, Esc e clique fora do player.
--->
+
 <!-- @audio/decode-ac3 1.0.0, liba52, GPL-2.0-or-later.
 https://www.npmjs.com/package/@audio/decode-ac3/v/1.0.0
 https://code.videolan.org/videolan/liba52
@@ -660,7 +611,7 @@ Public License instead of this License.
 <script>
 const grid=document.querySelector('main'),modal=document.querySelector('dialog')
 
-// Ctrl + rolagem ajusta os cartões. Ctrl + / - ajusta o zoom da interface.
+// Ctrl + scroll resizes cards. Ctrl + / - changes interface zoom.
 let galleryCardWidth=275,htmlZoom=100
 let displaySaveTimer,displayWrites=Promise.resolve()
 function applyGalleryZoom(){
@@ -672,7 +623,7 @@ function rememberDisplay(){
  displaySaveTimer=setTimeout(()=>{
   const preferences={card_width:galleryCardWidth,html_zoom:htmlZoom}
   displayWrites=displayWrites.catch(()=>{}).then(()=>invoke("save_display_preferences",{preferences}))
-  displayWrites.catch(error=>console.warn("Não foi possível salvar a visualização",error))
+  displayWrites.catch(error=>console.warn(t("Could not save display preferences"),error))
  },150)
 }
 applyGalleryZoom()
@@ -681,7 +632,7 @@ invoke("display_preferences").then(preferences=>{
  galleryCardWidth=Math.max(150,Math.min(600,preferences.card_width))
  htmlZoom=Math.max(50,Math.min(200,preferences.html_zoom))
  applyGalleryZoom()
-}).catch(error=>console.warn("Não foi possível restaurar a visualização",error))
+}).catch(error=>console.warn(t("Could not restore display preferences"),error))
 window.addEventListener("keydown",event=>{
  if(!event.ctrlKey||event.altKey||event.metaKey)return
  if(!["+","=","-","0"].includes(event.key))return
@@ -734,7 +685,7 @@ function markFailure(file,key,failed){
   try{
    if(failed)localStorage.setItem("retry:"+key,"1")
    else localStorage.removeItem("retry:"+key)
-  }catch(error){warn("Falha ao registrar nova tentativa",error)}
+  }catch(error){warn(t("Could not record retry"),error)}
  }
 }
 function needsRetry(file){
@@ -754,9 +705,9 @@ appContent.addEventListener("scroll",()=>{
  hoveredCard?.stop()
 },{passive:true})
 async function waitForIdle(batch){
- if(scrolling())stage.textContent="JPEGs pausados durante a rolagem"
- else if(encoding)stage.textContent="JPEGs pausados durante a geração do GIF"
- else if(modal.open)stage.textContent="JPEGs pausados durante a reprodução"
+ if(scrolling())stage.textContent=t("JPEGs paused while scrolling")
+ else if(encoding)stage.textContent=t("JPEGs paused while generating a GIF")
+ else if(modal.open)stage.textContent=t("JPEGs paused during playback")
  while(batch===posterBatch&&(scrolling()||encoding||modal.open||document.hidden)){
   await new Promise(resolve=>setTimeout(resolve,150))
  }
@@ -811,7 +762,7 @@ function display(input){
  fillMissingMetadata(ordered,batch,hydration,posters).catch(error=>warn("Metadados",error))
 }
 
-const collator=new Intl.Collator("pt-BR",{numeric:true,sensitivity:"base"})
+const collator=new Intl.Collator(quadrevoLocale,{numeric:true,sensitivity:"base"})
 function sortVideos(a,b){
  const byName=collator.compare(a.name,b.name)
  const byPath=collator.compare(a.webkitRelativePath,b.webkitRelativePath)
@@ -867,7 +818,7 @@ function createGifEncoder(){
   const code=gifFrame.toString()+"\nself.onmessage=({data})=>{const frame=gifFrame(data);self.postMessage(frame,[frame.buffer])}"
   const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}))
   try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
- }catch(error){warn("Worker de GIF indisponível",error)}
+ }catch(error){warn(t("GIF worker unavailable"),error)}
  function close(){
   worker?.terminate()
   worker=null
@@ -880,11 +831,11 @@ function createGifEncoder(){
     const timer=setTimeout(()=>reject(Error("Tempo esgotado no Worker")),5000)
     worker.onmessage=event=>{clearTimeout(timer);resolve(event.data)}
     worker.onerror=event=>{clearTimeout(timer);reject(Error(event.message))}
-    worker.onmessageerror=()=>{clearTimeout(timer);reject(Error("Falha na transferência do quadro"))}
+    worker.onmessageerror=()=>{clearTimeout(timer);reject(Error(t("Frame transfer failed")))}
     worker.postMessage(pixels,[pixels.buffer])
    })
   }catch(error){
-   warn("Codificação do GIF na página",error)
+   warn(t("Encoding GIF on the page"),error)
    close()
    return gifFrame(ctx.getImageData(0,0,240,135).data)
   }
@@ -904,7 +855,7 @@ async function capture(file,poster=false){
     video.removeEventListener(event,success)
     video.removeEventListener("error",failure)
     if(ok)resolve()
-    else reject(Error("Falha ao ler vídeo em "+event+" · "+(video.error?.message||"tempo esgotado")+" · código "+(video.error?.code||0)))
+    else reject(Error(t("Failed to read video at ")+event+" · "+(video.error?.message||t("timed out"))+t(" · code ")+(video.error?.code||0)))
    }
    const success=()=>finish(true),failure=()=>finish(false)
    video.addEventListener(event,success)
@@ -970,7 +921,7 @@ function rememberVideoMetadata(file,video){
  videoMetadata.set(file,info)
  showVideoMetadata(file)
  saveCache(key,new Blob([JSON.stringify(info)],{type:"application/json"}))
-  .catch(error=>warn("Falha ao salvar metadados",file.name,error))
+  .catch(error=>warn(t("Could not save metadata"),file.name,error))
 }
 async function loadVideoMetadataCache(items,batch){
  for(let offset=0;offset<items.length;offset+=100){
@@ -1023,14 +974,14 @@ async function fillMissingMetadata(items,batch,hydration,posters){
      clearTimeout(timer)
      video.onloadedmetadata=video.onerror=null
      if(ok)resolve()
-     else reject(Error("Metadados indisponíveis"))
+     else reject(Error(t("Metadata unavailable")))
     }
     video.onloadedmetadata=()=>finish(true)
     video.onerror=()=>finish(false)
     video.src=source(file)
    })
    if(batch===metadataBatch)rememberVideoMetadata(file,video)
-  }catch(error){warn("Metadados do vídeo",file.name,error)}
+  }catch(error){warn(t("Video metadata"),file.name,error)}
   finally{release(video)}
  }
 }
@@ -1045,12 +996,12 @@ async function indexCache(items){
    req.onsuccess=()=>resolve(new Set(req.result))
    req.onerror=()=>reject(req.error)
   })
- }catch(error){warn("Índice do navegador indisponível",error)}
+ }catch(error){warn(t("Browser index unavailable"),error)}
  if(root){
   try{
    for(const name of await root.keys())names.add(name)
   }catch(error){
-   warn("Índice do disco indisponível",error)
+   warn(t("Disk index unavailable"),error)
    return null
   }
  }
@@ -1062,7 +1013,7 @@ async function indexCache(items){
    if(names.has(filenames[j])||browserKeys?.has(key))hits.add(key)
   })
  }
- log("Índice do cache",names.size,"arquivos",hits.size,"JPEGs correspondentes")
+ log(t("Cache index"),names.size,t("files"),hits.size,t("matching JPEGs"))
  return hits
 }
 async function readCache(key){
@@ -1077,7 +1028,7 @@ async function readCache(key){
    }
   }catch(error){
    if(error.name==="NotFoundError"||typeof error==="string")log("Arquivo de cache ainda ausente",key)
-   else warn("Falha na leitura do disco",key,error)
+   else warn(t("Could not read from disk"),key,error)
   }
  }
  const db=await database
@@ -1107,8 +1058,8 @@ async function writeCacheData(key,blob){
    log("Gravado no cache da biblioteca",handle.name,blob.size,key)
    return
   }catch(error){
-   warn("Falha ao gravar no disco",key,error)
-   count.textContent="Falha ao gravar no disco. Usando cache do navegador."
+   warn(t("Could not write to disk"),key,error)
+   count.textContent=t("Could not write to disk. Using browser cache.")
   }
  }
  const db=await database
@@ -1124,25 +1075,25 @@ async function previewGif(file){
  const key=gifId(file)
  const cached=await readCache(key).catch(error=>{warn("Leitura do GIF",key,error);return null})
  if(cached&&!failures.has(key)){
-  if(!encoding)gifState.textContent="GIF disponível no cache · "+file.name
+  if(!encoding)gifState.textContent=t("GIF available in cache · ")+file.name
   return cached
  }
 
  if(encoding||file.localPath||failures.has(key)){
-  log("GIF adiado",file.name,encoding?"Outro GIF em geração":"Escolha a pasta para acessar os quadros")
+  log(t("GIF deferred"),file.name,encoding?t("Another GIF is being generated"):t("Choose a folder to access frames"))
   return
  }
- gifState.textContent="Gerando GIF · "+file.name
+ gifState.textContent=t("Generating GIF · ")+file.name
  log("Gerando GIF",file.name)
  encoding=true
  try{
   const gif=await capture(file)
   await saveCache(key,gif)
   markFailure(file,key,false)
-  gifState.textContent="GIF salvo · "+file.name
+  gifState.textContent=t("GIF saved · ")+file.name
  }catch(error){
   markFailure(file,key,true)
-  gifState.textContent="Falha ao gerar ou salvar GIF · "+file.name
+  gifState.textContent=t("Could not generate or save GIF · ")+file.name
   throw error
  }finally{encoding=false}
 }
@@ -1159,7 +1110,7 @@ async function buildPosters(items){
  bar.value=0
  stats.textContent=""
  if(!items.length||items[0].localPath){
-  stage.textContent=items.length?"Escolha a pasta para ativar o cache":"Nenhum vídeo encontrado"
+  stage.textContent=items.length?t("Choose a folder to enable caching"):t("No videos found")
   return
  }
  for(const file of items)if(needsRetry(file))markFailure(file,gifId(file),true)
@@ -1167,11 +1118,11 @@ async function buildPosters(items){
  function update(){
   const done=reused+created+failed
   bar.value=done
-  stats.textContent=done+" / "+items.length+" · "+reused+" reutilizados · "+created+" gerados · "+failed+" falhas"
+  stats.textContent=done+" / "+items.length+" · "+reused+t(" reused · ")+created+t(" generated · ")+failed+t(" failures")
  }
  update()
- stage.textContent="Indexando cache de JPEGs…"
- const hits=await indexCache(items).catch(error=>{warn("Falha ao indexar",error);return null})
+ stage.textContent=t("Indexing JPEG cache…")
+ const hits=await indexCache(items).catch(error=>{warn(t("Could not index"),error);return null})
  if(batch!==posterBatch)return
  const pending=new Set()
  for(const file of items){
@@ -1189,13 +1140,13 @@ async function buildPosters(items){
    pending.delete(file)
    const key=posterId(file)
    running.add(file)
-   stage.textContent="Verificando JPEG · "+file.name
+   stage.textContent=t("Checking JPEG · ")+file.name
    try{
     const cached=hits?null:await readCache(key).catch(()=>null)
     if(batch!==posterBatch)return
     if(cached)reused++
     else{
-     stage.textContent="Gerando JPEG · "+Array.from(running,f=>f.name).join(" / ")
+     stage.textContent=t("Generating JPEG · ")+Array.from(running,f=>f.name).join(" / ")
      const blob=await capture(file,true)
      if(batch!==posterBatch)return
      if(!blob)throw Error("JPEG vazio")
@@ -1211,7 +1162,7 @@ async function buildPosters(items){
     if(batch!==posterBatch)return
     markFailure(file,key,true)
     failed++
-    warn("Falha ao gerar JPEG",file.name,error)
+    warn(t("Could not generate JPEG"),file.name,error)
    }
    running.delete(file)
    if(batch!==posterBatch)return
@@ -1227,8 +1178,8 @@ async function buildPosters(items){
  if(batch!==posterBatch)return
  for(const result of results)if(result.status==="rejected")warn("Erro na fila de JPEGs",result.reason)
  if(batch===posterBatch)update()
- if(batch===posterBatch)stage.textContent=failed?"JPEGs concluídos com falhas":"JPEGs concluídos"
- if(batch===posterBatch)log("Fila de JPEGs concluída",items.length,"vídeos",failed,"falhas")
+ if(batch===posterBatch)stage.textContent=failed?t("JPEGs completed with errors"):t("JPEGs completed")
+ if(batch===posterBatch)log(t("JPEG queue completed"),items.length,t("videos"),failed,t("failures"))
  await retryGifs(items,batch)
 }
 async function retryGifs(items,batch){
@@ -1240,16 +1191,16 @@ async function retryGifs(items,batch){
   await waitForIdle(batch)
   if(batch!==posterBatch)return
   encoding=true
-  gifState.textContent="Recriando GIF · "+file.name
+  gifState.textContent=t("Recreating GIF · ")+file.name
   try{
    const gif=await capture(file)
    if(batch!==posterBatch)return
    await saveCache(key,gif)
    markFailure(file,key,false)
-   gifState.textContent="GIF recriado · "+file.name
+   gifState.textContent=t("GIF recreated · ")+file.name
   }catch(error){
-   warn("Falha ao recriar GIF",file.name,error)
-   gifState.textContent="Falha ao recriar GIF · "+file.name
+   warn(t("Could not recreate GIF"),file.name,error)
+   gifState.textContent=t("Could not recreate GIF · ")+file.name
   }finally{encoding=false}
  }
 }
@@ -1260,7 +1211,7 @@ function render(){
  grid.replaceChildren()
  list=files.filter(f=>(f.webkitRelativePath||f.name).toLowerCase().includes(query.value.toLowerCase()))
  list.sort(sortVideos)
- count.textContent=list.length+' vídeos · '+(cacheFolder?'Cache em disco':'Escolha a pasta para ativar o cache em disco')
+ count.textContent=list.length+t(" videos · ")+(cacheFolder?t("Disk cache"):t("Choose a folder to enable disk caching"))
  list.forEach((file,i)=>{
   const card=document.createElement('button'),v=document.createElement('video'),label=document.createElement('div')
   const media=document.createElement("div")
@@ -1310,7 +1261,7 @@ function render(){
    segments=previewSegments(v.duration)
    v.currentTime=active?segments[0].start:v.duration*.12
   }
-  v.onerror=()=>{warn('Erro de vídeo',file.name,v.error);nameLine.textContent=file.name+' · formato incompatível'}
+  v.onerror=()=>{warn(t("Video error"),file.name,v.error);nameLine.textContent=file.name+t(" · unsupported format")}
   let image,decoder,frameTimer,previewTimer,previewEvents,gifRequest
   let active=false,hoverTimer,session=0
   function stop(){
@@ -1401,7 +1352,7 @@ function render(){
     progress.hidden=false
     updatePreviewProgress(v.currentTime)
     clearTimeout(previewTimer)
-    log("Preview em vídeo",file.name,v.currentTime)
+    log(t("Video preview"),file.name,v.currentTime)
     if(image){
      clearTimeout(frameTimer)
      decoder?.close()
@@ -1416,9 +1367,9 @@ function render(){
     if(v.paused||v.readyState<2)useGif()
    },2500)
    setTimeout(()=>{
-    if(current===session&&active)log("Estado do preview",file.name,{inicio:startTime,tempo:v.currentTime,pausado:v.paused,formato:image?"GIF":"vídeo",erro:v.error?.message})
+    if(current===session&&active)log(t("Preview state"),file.name,{inicio:startTime,tempo:v.currentTime,pausado:v.paused,formato:image?"GIF":t("video"),erro:v.error?.message})
    },1500)
-   gifRequest??=previewGif(file).catch(error=>warn("Falha ao gerar GIF",file.name,error))
+   gifRequest??=previewGif(file).catch(error=>warn(t("Could not generate GIF"),file.name,error))
    const saved=await gifRequest
    if(!saved)gifRequest=null
   }
@@ -1460,13 +1411,13 @@ function render(){
    }
    function fallback(error){
     if(current!==session)return
-    warn("Falha ao exibir GIF",file.name,error)
+    warn(t("Could not display GIF"),file.name,error)
     decoder?.close()
     decoder=null
     preview.remove()
     v.style.display=""
     if(window.ImageDecoder)markFailure(file,gifId(file),true)
-    gifState.textContent="Falha ao exibir GIF · "+file.name
+    gifState.textContent=t("Could not display GIF · ")+file.name
    }
    try{
     const data=await gif.arrayBuffer()
@@ -1475,7 +1426,7 @@ function render(){
     decoder=new ImageDecoder({type:"image/gif",data})
     await decoder.tracks.ready
     if(current!==session||!decoder)return
-    if(decoder.tracks.selectedTrack.frameCount<2)throw Error("GIF sem animação")
+    if(decoder.tracks.selectedTrack.frameCount<2)throw Error(t("GIF is not animated"))
     await draw()
    }catch(error){fallback(error)}
   }
@@ -1565,7 +1516,7 @@ timeline.onpointermove=event=>{
  const x=Math.max(0,Math.min(bounds.width,event.clientX-bounds.left))
  seekTarget=x/bounds.width*player.duration
  stamp.textContent=formatTime(seekTarget)
- tip.setAttribute("aria-label","Ir para "+stamp.textContent)
+ tip.setAttribute("aria-label",t("Go to ")+stamp.textContent)
  tip.hidden=false
  const width=tip.offsetWidth
  tip.style.left=Math.max(0,Math.min(bounds.width-width,x-width/2))+"px"
@@ -1578,14 +1529,14 @@ function formatTime(time){
  return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":")
 }
 function formatSize(bytes){
- if(!Number.isFinite(bytes))return "Tamanho indisponível"
+ if(!Number.isFinite(bytes))return t("Size unavailable")
  const units=["B","KB","MB","GB","TB"]
  let unit=0
  while(bytes>=1024&&unit<units.length-1){
   bytes/=1024
   unit++
  }
- return bytes.toLocaleString("pt-BR",{maximumFractionDigits:2})+" "+units[unit]
+ return bytes.toLocaleString("en-US",{maximumFractionDigits:2})+" "+units[unit]
 }
 function updateFileInfo(duration){
  const size=formatSize(list[index].size)
@@ -1598,20 +1549,20 @@ async function showTracks(file){
  const initialIndex=initialPaths.indexOf(path)
  let tracks=initialIndex>=0&&file.size===initialSizes[initialIndex]&&file.lastModified===initialDates[initialIndex]?initialAudio[initialIndex]:null
  if(!tracks&&!file.localPath&&!file.name.toLowerCase().endsWith(".mkv")){
-  try{tracks=await ac3Track(file,true)}catch(error){warn("Metadados de áudio",error)}
+  try{tracks=await ac3Track(file,true)}catch(error){warn(t("Audio metadata"),error)}
  }
  if(!modal.open||list[index]!==file)return
  if(!tracks){
-  trackInfo.textContent=player.audioTracks?.length?player.audioTracks.length+" faixa(s) de áudio":"Informações de áudio indisponíveis"
+  trackInfo.textContent=player.audioTracks?.length?player.audioTracks.length+t(" audio track(s)"):t("Audio information unavailable")
   return
  }
  const codecs={"ac-3":"AC-3",mp4a:"AAC","ec-3":"E-AC-3",aac:"AAC"}
  const labels=tracks.map(([codec,channels,rate],i)=>{
-  const layout=channels===6?"5.1":channels===2?"Estéreo":channels===1?"Mono":channels+" canais"
+  const layout=channels===6?"5.1":channels===2?t("Stereo"):channels===1?"Mono":channels+t(" channels")
   const number=tracks.length>1?"Faixa "+(i+1)+" · ":""
-  return number+(codecs[codec]||codec)+" · "+layout+" · "+(rate/1000).toLocaleString("pt-BR")+" kHz"
+  return number+(codecs[codec]||codec)+" · "+layout+" · "+(rate/1000).toLocaleString("en-US")+" kHz"
  })
- trackInfo.textContent=labels.length?labels.join("  |  "):"Sem faixa de áudio"
+ trackInfo.textContent=labels.length?labels.join("  |  "):t("No audio track")
 }
 function play(offset){
 
@@ -1624,11 +1575,11 @@ function play(offset){
  resetBoost()
  if(!list[index].localPath&&!player.canPlayType('audio/mp4; codecs="ac-3"')&&/\.m4v$/i.test(list[index].name)){
   if(!audioContext)audioContext=new AudioContext()
-  audioContext.resume().catch(error=>warn("Áudio",error))
+  audioContext.resume().catch(error=>warn(t("Audio"),error))
   enableFallback(list[index])
  }
  player.src=source(list[index])
- player.play().catch(error=>warn("Falha ao iniciar reprodução",list[index]?.name,error))
+ player.play().catch(error=>warn(t("Playback could not start"),list[index]?.name,error))
 }
 let lastJump=null,jumpTimer
 function resetJump(){
@@ -1644,7 +1595,7 @@ function jumpVideo(direction,now){
  const target=Math.max(0,Math.min(player.duration,from+direction*step))
  player.currentTime=target
  if(direction<0&&wasAtEnd&&player.paused){
-  player.play().catch(error=>warn("Retomada após retrocesso",error))
+  player.play().catch(error=>warn(t("Resumed after seeking backward"),error))
  }
  seekBar.value=target
  updateClock()
@@ -1677,35 +1628,35 @@ function showControls(){
  }
 }
 function togglePlayback(){
- if(player.paused)player.play().catch(error=>warn("Reprodução",error))
+ if(player.paused)player.play().catch(error=>warn(t("Playback"),error))
  else player.pause()
 }
 function syncPlayback(){
  playButton.textContent=player.paused?"▶":"Ⅱ"
- playButton.title=player.paused?"Reproduzir":"Pausar"
+ playButton.title=player.paused?t("Play"):t("Pause")
  playButton.setAttribute("aria-label",playButton.title)
  showControls()
 }
 let audioChecked=false
 let audioContext,boostGain,boostLevel=1
-// O Web Audio exige CORS antes de carregar a mídia do protocolo asset do Tauri.
+// Web Audio requires CORS before loading media from the Tauri asset protocol.
 player.crossOrigin="anonymous"
 function resetBoost(){
  boostLevel=1
  boostButton.textContent="1×"
- boostButton.title=list[index].localPath?"Escolha a pasta para ativar o reforço de volume":"Reforço de volume"
+ boostButton.title=list[index].localPath?t("Choose a folder to enable volume boost"):t("Volume boost")
  if(boostGain)boostGain.gain.value=1
 }
 boostButton.onclick=async()=>{
  if(list[index].localPath){
-  audioStatus.textContent="Use Escolher pasta para ativar o reforço de volume."
+  audioStatus.textContent=t("Choose a folder to enable volume boost.")
   audioStatus.hidden=false
   return
  }
  try{
   if(!audioContext)audioContext=new AudioContext()
   await audioContext.resume()
-  if(audioContext.state!=="running")throw Error("Contexto de áudio suspenso")
+  if(audioContext.state!=="running")throw Error(t("Audio context suspended"))
   if(!boostGain&&!fallbackAudio?.track){
    const gain=audioContext.createGain()
    const limiter=audioContext.createDynamicsCompressor()
@@ -1723,10 +1674,10 @@ boostButton.onclick=async()=>{
   if(boostGain)boostGain.gain.value=next
   updateFallbackVolume()
   boostButton.textContent=next+"×"
-  log("Reforço de volume",list[index].name,next)
+  log(t("Volume boost"),list[index].name,next)
  }catch(error){
-  warn("Falha no reforço de volume",error)
-  audioStatus.textContent="Reforço de volume indisponível."
+  warn(t("Volume boost failed"),error)
+  audioStatus.textContent=t("Volume boost unavailable.")
   audioStatus.hidden=false
  }
 }
@@ -1738,7 +1689,7 @@ async function ac3Track(file,infoOnly=false){
   const length=view.getUint32(p)
   const size=length===1?Number(view.getBigUint64(p+8)):length||end-p
   const start=p+(length===1?16:8)
-  if(size<start-p||p+size>end)throw Error("Estrutura MP4 inválida")
+  if(size<start-p||p+size>end)throw Error(t("Invalid MP4 structure"))
   return {type:typeAt(view,p+4),start,end:p+size}
  }
  let moov
@@ -1797,7 +1748,7 @@ async function ac3Track(file,infoOnly=false){
   const offsets=get(table,"stco")||get(table,"co64")
   const wide=offsets.type==="co64"
   const chunks=u32(offsets.start+4)
-  if(!seconds||count>2000000||chunks>count)throw Error("Tabela AC-3 inválida")
+  if(!seconds||count>2000000||chunks>count)throw Error(t("Invalid AC-3 table"))
   const packets=new Float64Array(count)
   const lengths=new Uint32Array(count)
   let sample=0,entry=0
@@ -1808,7 +1759,7 @@ async function ac3Track(file,infoOnly=false){
    let offset=wide?Number(moov.getBigUint64(p)):u32(p)
    for(let j=0;j<n&&sample<count;j++,sample++){
     const size=constant||u32(sizes+12+sample*4)
-    if(size>8192||offset+size>file.size)throw Error("Pacote AC-3 inválido")
+    if(size>8192||offset+size>file.size)throw Error(t("Invalid AC-3 packet"))
     packets[sample]=offset
     lengths[sample]=size
     offset+=size
@@ -1825,7 +1776,7 @@ async function decodeAc3Block(track,time){
  const last=Math.min(packets.length,first+Math.ceil(2/seconds))
  if(first>=last)return null
  const offset=packets[first],end=packets[last-1]+lengths[last-1]
- if(end-offset>32*1024*1024)throw Error("Bloco de áudio muito grande")
+ if(end-offset>32*1024*1024)throw Error(t("Audio block too large"))
  const bytes=new Uint8Array(await file.slice(offset,end).arrayBuffer())
  const raw=new Uint8Array(lengths.subarray(first,last).reduce((a,b)=>a+b,0))
  let dest=0
@@ -1883,8 +1834,8 @@ async function startFallback(){
   }
  }catch(error){
   if(!current())return
-  warn("Falha no áudio AC-3",error)
-  audioStatus.textContent="Falha ao reproduzir a faixa AC-3."
+  warn(t("AC-3 audio failed"),error)
+  audioStatus.textContent=t("Could not play the AC-3 track.")
   audioStatus.hidden=false
  }
 }
@@ -1904,16 +1855,16 @@ async function enableFallback(file){
   state.volume.connect(audioContext.destination)
   state.track=track
   updateFallbackVolume()
-  log("Usando decodificação AC-3 local",file.name)
+  log(t("Using local AC-3 decoding"),file.name)
   startFallback()
  }catch(error){
   if(fallbackAudio===state)fallbackAudio=null
-  warn("Falha ao identificar faixa AC-3",error)
+  warn(t("Could not identify AC-3 track"),error)
  }
 }
 player.addEventListener("playing",startFallback)
 player.addEventListener("playing",()=>{
- if(audioContext?.state==="suspended")audioContext.resume().catch(error=>warn("Áudio suspenso",error))
+ if(audioContext?.state==="suspended")audioContext.resume().catch(error=>warn(t("Audio suspended"),error))
 })
 player.addEventListener("pause",stopFallback)
 player.addEventListener("waiting",stopFallback)
@@ -1931,13 +1882,13 @@ function checkAudio(){
  if(typeof bytes!=="number"&&!tracks)return
  if(!audioChecked&&player.currentTime>=2){
   audioChecked=true
-  log("Áudio do player",list[index].name,{bytesDecodificados:bytes,faixas:tracks?.length,volume:player.volume,silenciado:player.muted})
+  log(t("Player audio"),list[index].name,{bytesDecodificados:bytes,faixas:tracks?.length,volume:player.volume,silenciado:player.muted})
  }
  if(bytes>0&&audioChecked){
   audioStatus.hidden=true
  }else if(audioChecked){
   enableFallback(list[index])
-  audioStatus.textContent=list[index].localPath?"Escolha a pasta para permitir a decodificação local do áudio.":tracks?.length===0?"Nenhuma faixa de áudio disponível no navegador":"O navegador ainda não decodificou áudio"
+  audioStatus.textContent=list[index].localPath?t("Choose a folder to enable local audio decoding."):tracks?.length===0?t("No audio tracks available in the browser"):t("The browser has not decoded audio yet")
   audioStatus.hidden=false
  }
 }
@@ -1946,7 +1897,7 @@ function syncVolume(){
  if(fallbackAudio?.volume)updateFallbackVolume()
  const silent=player.muted||player.volume===0
  muteButton.textContent=silent?"🔇":"🔊"
- muteButton.title=silent?"Ativar som":"Silenciar"
+ muteButton.title=silent?t("Unmute"):t("Mute")
  muteButton.setAttribute("aria-label",muteButton.title)
  volumeBar.value=silent?0:player.volume
  if(silent)audioStatus.hidden=true
@@ -2001,7 +1952,7 @@ async function toggleFullscreen(){
   else if(document.fullscreenElement)await document.exitFullscreen()
   else await videoScreen.requestFullscreen()
  }catch(error){
-  warn("Tela cheia",error)
+  warn(t("Fullscreen"),error)
   if(modal.open&&!document.fullscreenElement)modal.classList.add("expanded")
  }
  syncFullscreen()
@@ -2010,7 +1961,7 @@ fullButton.onclick=toggleFullscreen
 function syncFullscreen(){
  showControls()
  const full=!!document.fullscreenElement||modal.classList.contains("expanded")
- fullButton.title=full?"Sair da tela cheia (F)":"Tela cheia (F)"
+ fullButton.title=full?t("Exit fullscreen (F)"):t("Fullscreen (F)")
  fullButton.setAttribute("aria-label",fullButton.title)
  if(modal.open)player.focus({preventScroll:true})
 }
@@ -2072,7 +2023,7 @@ modal.onclose=()=>{
  resetTimeline()
  release(player)
 }
-player.onerror=()=>{titleText.textContent='Formato incompatível · '+list[index].name}
+player.onerror=()=>{titleText.textContent=t("Unsupported format · ")+list[index].name}
 browseFolder.addEventListener("click",()=>loadLibrary(true))
 pathPanel.addEventListener("submit",openPath)
 chooseFolder.addEventListener("click",choose)
@@ -2091,14 +2042,14 @@ async function clearGallery(){
  query.value=""
  render()
  setFolderSelected(false)
- stage.textContent="Selecione uma pasta"
+ stage.textContent=t("Select a folder")
  stats.textContent=""
  bar.value=0
 }
 document.getElementById("removeFolder").addEventListener("click",async()=>{
  const button=document.getElementById("removeFolder")
  button.disabled=true
- try{await forgetFolder()}catch(error){stage.textContent="Não foi possível remover a pasta: "+error}
+ try{await forgetFolder()}catch(error){stage.textContent=t("Could not remove folder: ")+error}
  finally{button.disabled=false}
 })
 closePlayer.addEventListener("click",()=>modal.close())
@@ -2115,7 +2066,7 @@ let deleteCandidate=null
 deleteVideoButton.onclick=()=>{
  deleteCandidate=list[index]
  if(!deleteCandidate)return
- deleteDescription.textContent="O arquivo será excluído permanentemente do disco, junto com suas miniaturas e GIFs. "+deleteCandidate.webkitRelativePath
+ deleteDescription.textContent=t("The file and its thumbnails and GIFs will be permanently deleted from disk. ")+deleteCandidate.webkitRelativePath
  deleteError.textContent=""
  deleteDialog.showModal()
 }
@@ -2158,11 +2109,11 @@ confirmDelete.onclick=async()=>{
   modal.close()
   files=files.filter(item=>item!==file)
   display(files)
-  if(warnings.length)stage.textContent="Vídeo excluído. Falha ao limpar parte do cache: "+warnings.join(" · ")
-  else stage.textContent="Vídeo e cache excluídos"
+  if(warnings.length)stage.textContent=t("Video deleted. Some cache entries could not be removed: ")+warnings.join(" · ")
+  else stage.textContent=t("Video and cache deleted")
  }catch(error){
   for(const key of keys)blockedCacheKeys.delete(key)
-  deleteError.textContent="Não foi possível excluir: "+String(error)
+  deleteError.textContent=t("Could not delete: ")+String(error)
   render()
  }finally{
   confirmDelete.disabled=cancelDelete.disabled=false

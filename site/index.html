@@ -1,45 +1,46 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conheça o Quadrevo, uma galeria de vídeos para explorar sua biblioteca local.">
+  <meta name="description" content="Meet Quadrevo, a video gallery for exploring your local library.">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/about/style.css">
   <link rel="stylesheet" href="/about/platforms.css">
-  <title>Quadrevo — Galeria de vídeos</title>
+  <title>Quadrevo — Video gallery</title>
+  <script defer src="/i18n.js"></script>
 </head>
 <body>
-  <header class="shell top"><a class="brand" href="/"><img src="/icon.svg" alt="">Quadrevo</a><a href="/privacy/">Privacidade</a></header>
+  <header class="shell top"><a class="brand" href="/"><img src="/icon.svg" alt="">Quadrevo</a><nav class="site-nav"><select class="languageSelect" data-language aria-label="Language"><option value="auto">Automatic</option><option value="en-US">English</option><option value="pt-BR">Português</option></select><a href="/privacy/">Privacy</a></nav></header>
   <main class="shell">
     <section class="hero">
-      <div><p class="eyebrow">GALERIA DE VÍDEOS</p><h1>Sua biblioteca em uma nova perspectiva.</h1><p class="intro">Explore vídeos em suas pastas com prévias, busca e reprodução. Escolha como usar o Quadrevo no seu dispositivo.</p><a class="button" id="openBrowser" href="/?abrir=galeria">Usar no navegador</a></div>
-      <div class="preview" aria-label="Exemplo da galeria Quadrevo">
-        <div class="preview-head"><img src="/icon.svg" alt=""> Quadrevo <span>Galeria</span></div>
+      <div><p class="eyebrow">VIDEO GALLERY</p><h1>Your library from a new perspective.</h1><p class="intro">Explore videos in your folders with previews, search, and playback. Choose how to use Quadrevo on your device.</p><a class="button" id="openBrowser" href="/?open=gallery">Use in your browser</a></div>
+      <div class="preview" aria-label="Quadrevo gallery example">
+        <div class="preview-head"><img src="/icon.svg" alt=""> Quadrevo <span>Gallery</span></div>
         <div class="tiles">
-          <div class="tile"><img src="/images/esportes.webp" alt="Ciclista de montanha em uma trilha"></div>
-          <div class="tile"><img src="/images/familia.webp" alt="Família reunida em um piquenique"></div>
-          <div class="tile"><img src="/images/trabalho.webp" alt="Colegas colaborando em um estúdio"></div>
-          <div class="tile"><img src="/images/shows.webp" alt="Banda tocando sob luzes de palco"></div>
+          <div class="tile"><img src="/images/esportes.webp" alt="Mountain biker on a trail"></div>
+          <div class="tile"><img src="/images/familia.webp" alt="Family at a picnic"></div>
+          <div class="tile"><img src="/images/trabalho.webp" alt="Colleagues collaborating in a studio"></div>
+          <div class="tile"><img src="/images/shows.webp" alt="Band performing under stage lights"></div>
         </div>
         <div class="preview-line"><i></i></div>
       </div>
     </section>
     <section class="platforms" aria-labelledby="platformTitle">
-      <p class="eyebrow">FORMAS DE USAR</p>
-      <h2 id="platformTitle">Escolha como abrir o Quadrevo</h2>
+      <p class="eyebrow">WAYS TO USE</p>
+      <h2 id="platformTitle">Choose how to open Quadrevo</h2>
       <div class="platform-grid">
-        <article><p class="platform-tag">Navegador</p><h3>Use no site</h3><p>Abra uma pasta local no Chrome ou Edge. Seus vídeos permanecem no dispositivo.</p><a href="/?abrir=galeria">Abrir galeria web</a></article>
-        <article><p class="platform-tag">Windows · EXE</p><h3>Baixe o executável</h3><p>Execute o aplicativo no Windows. Requer WebView2 e o arquivo ainda não possui assinatura digital.</p><a href="/downloads/Quadrevo.exe" download>Baixar Quadrevo.exe</a><a class="checksum" href="/downloads/Quadrevo.exe.sha256" download>Ver SHA-256</a></article>
-        <article><p class="platform-tag">Microsoft Store</p><h3>Instale pela loja</h3><p>Consulte a disponibilidade na Microsoft Store e receba atualizações pelo canal da loja.</p><a href="https://apps.microsoft.com/detail/9N1R4FB7CQR9">Abrir Microsoft Store ↗</a></article>
+        <article><p class="platform-tag">Browser</p><h3>Use on the web</h3><p>Open a local folder in Chrome or Edge. Your videos stay on your device.</p><a href="/?open=gallery">Open web gallery</a></article>
+        <article><p class="platform-tag">Windows · EXE</p><h3>Download the executable</h3><p>Run the app on Windows. WebView2 is required and the file is not yet digitally signed.</p><a href="/downloads/Quadrevo.exe" download>Download Quadrevo.exe</a><a class="checksum" href="/downloads/Quadrevo.exe.sha256" download>View SHA-256</a></article>
+        <article><p class="platform-tag">Microsoft Store</p><h3>Install from the Store</h3><p>Check availability in the Microsoft Store and receive updates through the Store.</p><a href="https://apps.microsoft.com/detail/9N1R4FB7CQR9">Open Microsoft Store ↗</a></article>
       </div>
     </section>
-    <section class="features" aria-label="Recursos">
-      <article><h2>Prévia rápida</h2><p>Veja miniaturas animadas enquanto explora sua coleção.</p></article>
-      <article><h2>Busca e organização</h2><p>Encontre arquivos por nome e escolha como ordená-los.</p></article>
-      <article><h2>Arquivos locais</h2><p>Selecione suas pastas e mantenha sua biblioteca sob seu controle.</p></article>
+    <section class="features" aria-label="Features">
+      <article><h2>Quick previews</h2><p>See animated thumbnails as you explore your collection.</p></article>
+      <article><h2>Search and organization</h2><p>Find files by name and choose how to sort them.</p></article>
+      <article><h2>Local files</h2><p>Select your folders and keep your library under your control.</p></article>
     </section>
   </main>
-  <footer class="shell"><span>Quadrevo · Alexandre Machado</span><a href="/privacy/">Política de privacidade</a></footer>
+  <footer class="shell"><span>Quadrevo · Alexandre Machado</span><a href="/privacy/">Privacy policy</a></footer>
 </body>
 </html>

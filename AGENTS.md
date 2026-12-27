@@ -8,8 +8,10 @@
 - Do not use Claude Code.
 - Compile after each application change.
 - Preserve existing library settings and cached previews when changing identifiers or cache paths.
-- The maintained interface is frontend/index.html. The legacy sync command can overwrite it.
+- Maintain frontend/index.html as the shared interface.
+- Keep the English source and Portuguese localization in sync.
 
 ## Validation
-- Run npm run build with Cargo available on PATH.
-- There is no release pipeline or automated test suite yet.
+- Run npm run build.
+- Run node scripts/test-website.cjs after building.
+- Maintenance notes are in docs/maintenance.md.

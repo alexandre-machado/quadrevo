@@ -1,0 +1,34 @@
+{
+  "language": "en-US",
+  "name": "Quadrevo",
+  "shortDescription": "Local video gallery with animated previews, integrated playback, and quick library navigation.",
+  "description": "Quadrevo turns video folders into an organized visual gallery. Select a folder, explore the thumbnail grid, and hover to see animated previews. Use the integrated player to watch, seek, adjust volume, and enter fullscreen. Search by name or folder and sort by name, date, or size. Preview caches stay on your computer.",
+  "features": [
+    "Gallery with thumbnails and animated previews",
+    "Integrated playback and fullscreen",
+    "Search by name or folder",
+    "Sort by name, date, and size",
+    "Video duration, resolution, and size",
+    "Volume and audio gain controls",
+    "Light and dark themes",
+    "Video deletion with confirmation"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-galeria.png",
+      "caption": "Explore the library in a thumbnail grid."
+    },
+    {
+      "file": "screenshots/02-reprodutor.png",
+      "caption": "Watch videos in the integrated player."
+    },
+    {
+      "file": "screenshots/03-busca.png",
+      "caption": "Find videos by name or folder."
+    },
+    {
+      "file": "screenshots/04-navegacao.png",
+      "caption": "Sort the library and explore previews."
+    }
+  ]
+}
