@@ -154,6 +154,9 @@ async fn library(
         let Ok(value) = fs::read_to_string(&settings) else {
             return Ok(None);
         };
+        if value.trim().is_empty() {
+            return Ok(None);
+        }
         PathBuf::from(value)
     };
     let mut paths = Vec::new();
@@ -172,6 +175,16 @@ async fn library(
     }
     *current = Library { root, files: paths };
     Ok(Some(Collection { videos, cache }))
+}
+
+#[tauri::command]
+fn forget_library(app: AppHandle, state: State<'_, RwLock<Library>>) -> Result<()> {
+    let config = app.path().app_config_dir().map_err(|e| e.to_string())?;
+    fs::create_dir_all(&config).map_err(|e| e.to_string())?;
+    // An empty setting also prevents reimporting the legacy library.
+    fs::write(config.join("library.txt"), "").map_err(|e| e.to_string())?;
+    *state.write().map_err(|e| e.to_string())? = Library::default();
+    Ok(())
 }
 
 #[tauri::command]
@@ -452,6 +465,7 @@ fn main() {
             window_is_maximized,
             resize_window,
             library,
+            forget_library,
             read_video,
             cache_names,
             read_metadata_cache,

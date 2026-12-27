@@ -194,10 +194,11 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
 <div id="appContent">
 <header id="galleryHeader">
  <div class="galleryTopRow">
- <div class="galleryHeading"><strong>Vídeos</strong><output id="count">Selecione uma pasta</output></div>
+ <div class="galleryHeading"><output id="count">Selecione uma pasta</output></div>
   <div class="galleryPrimary">
-  <button id="chooseFolder" type="button"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Escolher pasta</button>
-  <button id="refreshFolder" type="button"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7.5 7.5 0 0 1 13-2L20 12M4 12l1.5 5a7.5 7.5 0 0 0 13-2"/></svg>Atualizar</button>
+  <button id="chooseFolder" type="button" aria-label="Escolher pasta" title="Escolher pasta"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+  <button id="refreshFolder" type="button" aria-label="Atualizar" title="Atualizar"><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7.5 7.5 0 0 1 13-2L20 12M4 12l1.5 5a7.5 7.5 0 0 0 13-2"/></svg></button>
+  <button id="removeFolder" type="button" aria-label="Remover pasta da galeria" title="Remover pasta da galeria e voltar ao início" hidden><svg class="toolbarIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 13h6"/></svg></button>
   </div>
  </div>
  <div class="galleryFilters">
@@ -2076,6 +2077,30 @@ browseFolder.addEventListener("click",()=>loadLibrary(true))
 pathPanel.addEventListener("submit",openPath)
 chooseFolder.addEventListener("click",choose)
 refreshFolder.addEventListener("click",refresh)
+function setFolderSelected(selected){
+ document.getElementById("removeFolder").hidden=!selected
+}
+async function clearGallery(){
+ ++posterBatch
+ ++metadataBatch
+ if(modal.open)modal.close()
+ await posterWorkers
+ await Promise.allSettled([...cacheWrites.values()])
+ cacheFolder=null
+ files=[]
+ query.value=""
+ render()
+ setFolderSelected(false)
+ stage.textContent="Selecione uma pasta"
+ stats.textContent=""
+ bar.value=0
+}
+document.getElementById("removeFolder").addEventListener("click",async()=>{
+ const button=document.getElementById("removeFolder")
+ button.disabled=true
+ try{await forgetFolder()}catch(error){stage.textContent="Não foi possível remover a pasta: "+error}
+ finally{button.disabled=false}
+})
 closePlayer.addEventListener("click",()=>modal.close())
 previousVideo.addEventListener("click",()=>play(-1))
 nextVideo.addEventListener("click",()=>play(1))

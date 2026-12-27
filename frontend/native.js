@@ -25,6 +25,7 @@ async function loadLibrary(choose,folderPath=null){
     })
    })
   }:null
+  setFolderSelected(true)
   display(collection.videos.map(video=>({
    ...video,
    type:"video/local",
@@ -47,5 +48,11 @@ function openPath(event){
  const path=folderInput.value.trim().replace(/^"|"$/g,"")
  if(path)loadLibrary(true,path)
 }
-function refresh(){if(files.length)return loadLibrary(false);pathPanel.hidden=false;folderInput.focus()}
+function refresh(){if(!document.getElementById("removeFolder").hidden)return loadLibrary(false);pathPanel.hidden=false;folderInput.focus()}
+async function forgetFolder(){
+ if(loading)return
+ await invoke("forget_library")
+ await clearGallery()
+ pathPanel.hidden=true
+}
 function source(file){return convertFileSrc(file.path)}

@@ -50,32 +50,3 @@ body.web-welcome #windowBar,body.web-welcome #appContent,body.web-welcome>dialog
 #webWelcome footer{border-top:1px solid #363c49;padding:24px 0;font-size:.9rem}
 #webWelcome footer span{padding:0}
 @media(max-width:760px){#webWelcome .hero,#webWelcome .features{grid-template-columns:1fr}#webWelcome .hero{padding:38px 0;gap:24px}#webWelcome .preview{transform:none}#webWelcome footer{flex-wrap:wrap}}
-
-/* Keep gallery controls and processing status visible together on wide screens. */
-#galleryHeader{display:grid;grid-template-columns:auto auto auto minmax(160px,1fr) auto minmax(150px,220px);align-items:center;gap:10px;padding:16px 24px}
-#galleryHeader .galleryTopRow,#galleryHeader .galleryPrimary,#galleryHeader .galleryFilters{display:contents}
-#galleryHeader .galleryHeading{grid-column:1;grid-row:1}
-#chooseFolder{grid-column:2;grid-row:1;white-space:nowrap}
-#refreshFolder{grid-column:3;grid-row:1;white-space:nowrap}
-#galleryHeader .searchField{grid-column:4;grid-row:1;min-width:0}
-#galleryHeader .sortField{grid-column:5;grid-row:1;min-width:0}
-#galleryHeader #activity{grid-column:6;grid-row:1;border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
-#galleryHeader #activity progress{grid-column:1;grid-row:auto;width:100%;height:4px}
-#galleryHeader #activity .activityHeading{display:block;min-width:0}
-#galleryHeader #activity .activityStatus{min-width:0}
-#galleryHeader #activity #stats,#galleryHeader #activity #gifState{display:block;grid-column:1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:1150px){
- #galleryHeader{grid-template-columns:auto auto auto minmax(140px,1fr) auto}
- #galleryHeader #activity{grid-column:1 / -1;grid-row:2;grid-template-columns:minmax(0,1fr) minmax(80px,20%);border-top:1px solid var(--line);padding-top:8px}
- #galleryHeader #activity progress{grid-column:2;grid-row:1 / 3}
-}
-@media(max-width:760px){
- #galleryHeader{grid-template-columns:1fr auto auto;padding:12px 16px;gap:8px}
- #galleryHeader .galleryHeading{grid-column:1;grid-row:1}
- #chooseFolder{grid-column:2;grid-row:1}#refreshFolder{grid-column:3;grid-row:1}
- #galleryHeader .searchField{grid-column:1 / -1;grid-row:2}
- #galleryHeader .sortField{grid-column:1 / -1;grid-row:3}
- #galleryHeader .sortField select{width:100%;max-width:none}
- #galleryHeader #activity{grid-column:1 / -1;grid-row:4}
-}
-@media(max-width:440px){#galleryHeader{grid-template-columns:minmax(0,1fr) auto}#galleryHeader .galleryHeading{grid-column:1 / -1;grid-row:1}#chooseFolder{grid-column:1;grid-row:2}#refreshFolder{grid-column:2;grid-row:2}#galleryHeader .searchField{grid-row:3}#galleryHeader .sortField{grid-row:4}#galleryHeader #activity{grid-row:5}}
