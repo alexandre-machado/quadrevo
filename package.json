@@ -8,7 +8,9 @@
     "bundle": "tauri build",
     "sync": "node sync.cjs",
     "test-app": "tauri build --debug --no-bundle",
-    "update": "node update.cjs"
+    "update": "node update.cjs",
+    "store:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-store.ps1 -Development",
+    "store:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-store.ps1"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1"

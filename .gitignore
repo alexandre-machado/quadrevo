@@ -7,3 +7,5 @@ performance-trace.json
 Quadrevo.exe
 
 .local/
+artifacts/
+store/identity.local.json
