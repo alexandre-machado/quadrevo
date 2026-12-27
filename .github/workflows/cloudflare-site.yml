@@ -81,6 +81,19 @@ jobs:
         run: |
           curl --retry 5 --retry-delay 3 -fsS -D headers.txt -o /dev/null https://quadrevo.machado.cc/
           grep -i "content-security-policy:.*connect-src 'none'" headers.txt
-          curl --retry 5 --retry-delay 3 -fsSLo Quadrevo.exe https://quadrevo.machado.cc/downloads/Quadrevo.exe
-          curl --retry 5 --retry-delay 3 -fsSLo Quadrevo.exe.sha256 https://quadrevo.machado.cc/downloads/Quadrevo.exe.sha256
-          sha256sum --check Quadrevo.exe.sha256
+          expected=$(sha256sum artifacts/website/downloads/Quadrevo.exe | cut -d ' ' -f 1)
+          for attempt in $(seq 1 12); do
+            url="https://quadrevo.machado.cc/downloads"
+            if curl -fsSLo Quadrevo.exe "$url/Quadrevo.exe?build=$GITHUB_SHA-$attempt" &&
+               curl -fsSLo Quadrevo.exe.sha256 "$url/Quadrevo.exe.sha256?build=$GITHUB_SHA-$attempt"; then
+              actual=$(sha256sum Quadrevo.exe | cut -d ' ' -f 1)
+              published=$(cut -d ' ' -f 1 Quadrevo.exe.sha256)
+              if [ "$actual" = "$expected" ] && [ "$published" = "$expected" ]; then
+                echo "Published executable and checksum verified."
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "Published executable did not match the build checksum."
+          exit 1
