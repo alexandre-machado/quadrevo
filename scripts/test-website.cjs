@@ -10,7 +10,7 @@ fs.mkdirSync(path.dirname(fixture), { recursive: true });
 execFileSync(require('@ffmpeg-installer/ffmpeg').path, ['-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=purple:s=320x180:d=2', '-pix_fmt', 'yuv420p', fixture]);
 execFileSync(process.execPath, [path.join(__dirname, 'build-website.cjs')]);
 const bytes = fs.readFileSync(fixture).toString('base64');
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 const headers = fs.readFileSync(path.join(root, 'site/_headers'), 'utf8');
 const csp = headers.match(/Content-Security-Policy: (.+)/)[1].trim();
 const server = http.createServer((req, res) => {
@@ -50,6 +50,8 @@ const server = http.createServer((req, res) => {
     }, { bytes });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    await page.waitForFunction(() => [...document.querySelectorAll('#webWelcome .tile img')].length === 4 &&
+      [...document.querySelectorAll('#webWelcome .tile img')].every(img => img.complete && img.naturalWidth > 0));
     await page.getByRole('button', { name: 'Abrir galeria' }).click();
     await page.locator('main button').first().waitFor();
     try {
