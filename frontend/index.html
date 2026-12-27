@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Galeria local</title>
+<title>Quadrevo</title>
 <style>
 :root{
  color-scheme:dark;
@@ -182,8 +182,9 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
  #playbackFeedback.pulse{animation-duration:.15s}
 }
 </style>
+<link rel="stylesheet" href="theme.css">
 <div id="windowBar">
- <div id="windowDrag">Galeria</div>
+ <div id="windowDrag"><svg class="brandMark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14v15a5 5 0 0 0 5 5h16" fill="none" stroke="#7964f5" stroke-width="3" stroke-linecap="round"/><rect x="12" y="6" width="24" height="21" rx="5" fill="#a394ff"/><path d="M21 11l9 5.5-9 5.5z" fill="#18172b"/></svg><span>Quadrevo</span></div>
  <div id="windowButtons">
   <button id="windowMinimize" aria-label="Minimizar" title="Minimizar">&#x2212;</button>
   <button id="windowMaximize" aria-label="Maximizar ou restaurar" title="Maximizar ou restaurar">&#x25a1;</button>
@@ -259,10 +260,10 @@ dialog.expanded #screen,dialog.expanded #videoFrame,#screen:fullscreen #videoFra
 </dialog>
 
 <!--
-Manutenção da galeria local
+Manutenção do Quadrevo
 Arquivo único em HTML, CSS e JavaScript. initialPaths é uma lista inicial estática.
 Escolher pasta ou Atualizar usa File System Access para ler subpastas e gravar
-em .galeria-cache. A pasta lembrada e o cache alternativo usam IndexedDB.
+em .quadrevo-cache ou no cache anterior .galeria-cache. A pasta lembrada e o cache alternativo usam IndexedDB.
 Para capturar quadros, use arquivos autorizados e URLs de Blob. file:// pode
 bloquear a leitura do canvas. A chave inclui caminho, tamanho e modificação.
 display inicia buildPosters para a coleção inteira. indexCache cruza os nomes
@@ -305,7 +306,7 @@ AC-3 em MP4 usa @audio/decode-ac3 incorporado no HTML. ac3Track lê as tabelas
 de amostras e decodeAc3Block processa blocos de dois segundos, sem conversão
 no disco. A reprodução alternativa exige File autorizado e segue o player.
 checkAudio registra os bytes de áudio decodificados quando disponíveis.
-Diagnóstico no console com [Galeria]. Confira a conclusão da fila, uma leitura
+Diagnóstico no console com [Quadrevo]. Confira a conclusão da fila, uma leitura
 do disco após recarregar, hover rápido, busca, Esc e clique fora do player.
 -->
 <!-- @audio/decode-ac3 1.0.0, liba52, GPL-2.0-or-later.
@@ -791,7 +792,7 @@ const visible=new IntersectionObserver(entries=>{
  const log=()=>{}
 const warn=()=>{}
 const database=new Promise((resolve,reject)=>{
- const request=indexedDB.open("galeria",2)
+ const request=indexedDB.open("quadrevo",2)
  request.onupgradeneeded=event=>{
   if(!event.oldVersion)request.result.createObjectStore("pastas")
   request.result.createObjectStore("gifs")
@@ -1102,7 +1103,7 @@ async function writeCacheData(key,blob){
    const stream=await handle.createWritable()
    await stream.write(blob)
    await stream.close()
-   log("Gravado em .galeria-cache",handle.name,blob.size,key)
+   log("Gravado no cache da biblioteca",handle.name,blob.size,key)
    return
   }catch(error){
    warn("Falha ao gravar no disco",key,error)

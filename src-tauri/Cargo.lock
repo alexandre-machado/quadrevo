@@ -859,18 +859,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "galeria"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-runtime",
-]
-
-[[package]]
 name = "gdk"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2170,6 +2158,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1963008aae6e8f70ab88410a96388f7c8b11b0e49e6bc8f346fbb2fb4f25985c"
 dependencies = [
  "unicode-ident",
+]
+
+[[package]]
+name = "quadrevo"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-runtime",
 ]
 
 [[package]]

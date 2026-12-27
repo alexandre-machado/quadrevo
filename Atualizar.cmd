@@ -3,9 +3,9 @@ setlocal
 cd /d "%~dp0"
 node update.cjs
 if errorlevel 1 (
- echo Feche a Galeria e verifique os requisitos de compilacao.
+ echo Feche o Quadrevo e verifique os requisitos de compilacao.
  pause
  exit /b 1
 )
-echo Galeria atualizada.
+echo Quadrevo atualizado.
 pause

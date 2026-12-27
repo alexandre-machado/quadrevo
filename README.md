@@ -1,20 +1,25 @@
-# Galeria Tauri
+# Quadrevo
 
-O aplicativo mantém a biblioteca fora do pacote. Na primeira abertura, use **Escolher pasta**. A pasta fica registrada no diretório de configuração do aplicativo. O cache fica na subpasta .galeria-cache da biblioteca.
+Galeria multiplataforma de vídeos locais, construída com Tauri 2 e Rust.
 
-## Execução
+## Executar
 
-- Para testar o executável do Windows, abra Galeria.exe.
-- Para selecionar a biblioteca somente naquela execução, use Galeria.exe --library "C:/Videos".
-- Para compilar em outro sistema, instale Rust, Node.js e os pré-requisitos do Tauri 2. Execute npm ci e depois npm run bundle na pasta do projeto.
-- npm run test-app gera uma versão de teste sem instalador. npm run build gera o executável de produção sem instalador.
+No Windows, abra Quadrevo.exe. Para escolher uma biblioteca apenas nesta execução, use `Quadrevo.exe --library "E:\Videos"`.
 
-## Manutenção
+A biblioteca permanece fora do aplicativo. Use **Escolher pasta** para selecionar vídeos. As configurações são armazenadas no diretório de configuração do sistema. O cache novo fica em `.quadrevo-cache` na biblioteca. Bibliotecas com `.galeria-cache` continuam usando o cache existente.
 
-A fonte da interface é ..\fl\galeria.html. Edite esse arquivo e execute Atualizar.cmd ou npm run update com a galeria fechada. O script sincroniza a interface, remove os dados da biblioteca, compila a versão de teste e substitui Galeria.exe. Para atualizar só a interface, use npm run sync. O HTML original funciona diretamente.
+## Compilar
 
+Instale Node.js, Rust e os pré-requisitos do Tauri 2 para seu sistema. Execute `npm ci` e `npm run build` para gerar o executável de produção sem instalador. Use `npm run bundle` para gerar os pacotes da plataforma. `npm run dev` inicia o ambiente de desenvolvimento.
 
-frontend/index.html contém uma cópia adaptada da interface. O comando npm run sync atualiza essa cópia a partir do galeria.html em ..\fl, removendo a lista de vídeos e substituindo o seletor web pelo adaptador em frontend/native.js. Execute-o apenas quando quiser importar alterações do HTML original.
+No Windows, `npm run update` compila a versão de teste e copia o executável para Quadrevo.exe. Feche o aplicativo antes de substituir o arquivo.
 
-O backend Rust em src-tauri/src/main.rs controla a varredura, o acesso aos arquivos, a leitura parcial para AC-3 e a gravação do cache. O protocolo asset libera apenas os vídeos encontrados nas pastas abertas na sessão. Verifique a reprodução, os saltos, as miniaturas e o áudio em cada sistema.
+## Interface e marca
 
+A interface mantida está em `frontend/index.html`, com o tema em `frontend/theme.css` e o adaptador nativo em `frontend/native.js`. O tema acompanha a preferência clara ou escura do sistema. A fonte Manrope é distribuída sob a licença em `frontend/fonts/OFL-Manrope.txt`.
+
+O ícone original está em `quadrevo-icon.svg`. Para regenerar os ícones do Tauri, execute `npx tauri icon quadrevo-icon.svg`.
+
+O comando legado `npm run sync` importa um HTML externo em `..\fl\galeria.html` e pode sobrescrever a interface mantida. Use apenas para uma importação deliberada e revise o resultado antes de compilar.
+
+O backend em `src-tauri/src/main.rs` controla a varredura, o acesso aos vídeos e o cache. Verifique reprodução, navegação, miniaturas e áudio em cada plataforma.
