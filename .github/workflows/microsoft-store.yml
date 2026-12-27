@@ -1,0 +1,91 @@
+name: Microsoft Store
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Enviar atualização à Microsoft Store'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: microsoft-store
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: windows-latest
+    outputs:
+      package: ${{ steps.package.outputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check release version
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "A tag deve corresponder à versão Tauri v$version."
+          }
+      - name: Build MSIX
+        id: package
+        shell: pwsh
+        env:
+          STORE_PACKAGE_NAME: ${{ vars.STORE_PACKAGE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.STORE_PUBLISHER_DISPLAY_NAME }}
+          REQUEST_PUBLISH: ${{ inputs.publish }}
+        run: |
+          if (!$env:STORE_PACKAGE_NAME -or !$env:STORE_PUBLISHER -or !$env:STORE_PUBLISHER_DISPLAY_NAME) {
+            if ($env:GITHUB_EVENT_NAME -ne 'workflow_dispatch' -or $env:REQUEST_PUBLISH -eq 'true') {
+              throw 'Configure as três variáveis de identidade da Microsoft Store no GitHub.'
+            }
+            npm run store:dev
+          } else {
+            npm run store:build
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar MSIX.' }
+          $files = @(Get-ChildItem artifacts/store/*.msix)
+          if ($files.Count -ne 1) { throw 'Esperado exatamente um pacote MSIX.' }
+          "file=$($files[0].Name)" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-msix
+          path: artifacts/store/*.msix
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    if: github.event_name == 'push' || inputs.publish == true
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-msix
+          path: release
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+      - name: Publish update to Microsoft Store
+        shell: pwsh
+        env:
+          TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+          PACKAGE_FILE: ${{ needs.package.outputs.package }}
+          PRODUCT_ID: '9N1R4FB7CQR9'
+        run: ./scripts/publish-store.ps1
