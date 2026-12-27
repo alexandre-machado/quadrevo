@@ -17,10 +17,17 @@ for (const file of ['manrope-latin-wght-normal.woff2', 'manrope-latin-ext-wght-n
   fs.copyFileSync(path.join(root, 'frontend/fonts', file), path.join(output, 'fonts', file));
 }
 let gallery = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8')
+  .replace('<title>Quadrevo</title>', '<title>Quadrevo</title><link rel="icon" href="/icon.svg" type="image/svg+xml">')
   .replace('<script src="native.js"></script>', '<script src="/web-native.js"></script><script src="/web-cache.js"></script>')
   .replace('<link rel="stylesheet" href="theme.css">', '<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="/web.css">')
   .replace('URL.revokeObjectURL(v.src)', 'releaseWebMediaUrl(v.src)')
-  .replace('<div id="windowButtons">', '<div id="webLinks"><a href="/about/">Sobre</a><a href="/privacy/">Privacidade</a></div><div id="windowButtons">');
+  .replace('<div id="windowButtons">', '<div id="webLinks"><button id="webHome" type="button">Início</button><a href="/about/">Sobre</a><a href="/privacy/">Privacidade</a></div><div id="windowButtons">');
+const landing = fs.readFileSync(path.join(source, 'index.html'), 'utf8').match(/<body>([\s\S]*?)<\/body>/);
+if (!landing) throw Error('Hotsite sem body');
+const welcome = landing[1]
+  .replace('<main class="shell">', '<div class="shell welcome-main">').replace('</main>', '</div>')
+  .replace('<a class="button"', '<button class="welcome-open" id="webOpen" type="button">Abrir galeria</button><button class="welcome-other" id="webChooseOther" type="button" hidden>Escolher outra pasta</button><output id="webWelcomeStatus" aria-live="polite"></output><a class="button"');
+gallery = gallery.replace('<div id="windowBar">', `<body class="web-welcome"><section id="webWelcome" aria-label="Quadrevo">${welcome}</section><div id="windowBar">`);
 
 // Keep the desktop interface shared while replacing browser-only persistence paths.
 function replaceSection(start, end, replacement) {
@@ -64,7 +71,7 @@ const blocks = markdown.trim().split(/\r?\n\s*\r?\n/).map(block => {
   return `<p>${inline(block.replace(/\r?\n/g, ' '))}</p>`;
 }).join('\n');
 const html = `<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Política de Privacidade — Quadrevo</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Política de Privacidade — Quadrevo</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/about/style.css"></head>
 <body><header class="shell top"><a class="brand" href="/"><img src="/icon.svg" alt="">Quadrevo</a><a href="/">Início</a></header><main class="shell"><article class="policy">${blocks}</article></main><footer class="shell"><span>Quadrevo · Alexandre Machado</span><a href="/">Início</a></footer></body></html>`;
 fs.writeFileSync(path.join(output, 'privacy/index.html'), html);
 console.log(`Site gerado em ${output}`);

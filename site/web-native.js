@@ -3,6 +3,22 @@ let cacheFolder=null
 let webDirectory=null,webFiles=[],webUrls=new Map(),webUrlOwners=new Map(),webEntries=new Map()
 let webLoading=false
 let webWritePermission=null
+function showWebGallery(){
+ document.body.classList.remove('web-welcome')
+ document.getElementById('webWelcomeStatus').textContent=''
+}
+function showWebWelcome(){
+ document.body.classList.add('web-welcome')
+ document.getElementById('webChooseOther').hidden=!webDirectory
+ document.getElementById('webOpen').focus()
+}
+function webStatus(message){
+ stage.textContent=message
+ document.getElementById('webWelcomeStatus').textContent=message
+}
+document.getElementById('webOpen').addEventListener('click',()=>webDirectory?refresh():loadLibrary(true))
+document.getElementById('webChooseOther').addEventListener('click',()=>loadLibrary(true))
+document.getElementById('webHome').addEventListener('click',showWebWelcome)
 async function clearLegacyWebCache(){
  // Remove only the preview cache used by the earlier web release.
  try{
@@ -47,8 +63,9 @@ async function restoreWebDirectory(){
   })
   if(!dir||webDirectory)return
   webDirectory=dir
+  document.getElementById('webChooseOther').hidden=false
   if(await dir.queryPermission({mode:'readwrite'})==='granted')await refresh()
-  else stage.textContent='Clique em Atualizar para autorizar a pasta lembrada'
+  else webStatus('Autorize o acesso à pasta lembrada para abrir a galeria.')
  }catch(error){console.warn('Não foi possível restaurar a pasta',error)}
 }
 
@@ -100,7 +117,7 @@ async function loadLibrary(pick){
  webLoading=true
  try{
   if(typeof window.showDirectoryPicker!=='function'){
-   stage.textContent='Use Chrome ou Edge para acessar a pasta e salvar o cache nela.';return
+   webStatus('Use Chrome ou Edge para acessar a pasta e salvar o cache nela.');return
   }
   const dir=await window.showDirectoryPicker({id:'quadrevo-library',mode:'readwrite'})
   const diskCache=await dir.getDirectoryHandle('.quadrevo-cache',{create:true})
@@ -112,9 +129,10 @@ async function loadLibrary(pick){
   if(dir)await rememberWebDirectory(dir)
   pathPanel.hidden=true
   display(selected)
-  stage.textContent=selected.length?'Biblioteca aberta':'Nenhum vídeo encontrado'
+  showWebGallery()
+  webStatus(selected.length?'Biblioteca aberta':'Nenhum vídeo encontrado')
  }catch(error){
-  if(error.name!=='AbortError')stage.textContent='Não foi possível abrir a pasta: '+error.message
+  if(error.name!=='AbortError')webStatus('Não foi possível abrir a pasta: '+error.message)
  }finally{webLoading=false}
 }
 function choose(){return loadLibrary(true)}
@@ -125,14 +143,14 @@ async function refresh(){
  webLoading=true
  try{
   if(typeof webDirectory.requestPermission==='function' && await webDirectory.requestPermission({mode:'readwrite'})!=='granted'){
-   stage.textContent='Autorize o acesso à pasta ou escolha outra pasta';return
+   webStatus('Autorize o acesso à pasta ou escolha outra pasta');return
   }
   cacheFolder=await webDirectory.getDirectoryHandle('.quadrevo-cache',{create:true})
   await clearLegacyWebCache()
   const selected=await scanWebDirectory(webDirectory)
   releaseWebUrls();webFiles=selected;display(selected)
-  stage.textContent='Biblioteca atualizada'
- }catch(error){stage.textContent='Não foi possível atualizar: '+error.message}
+  showWebGallery();webStatus('Biblioteca atualizada')
+ }catch(error){webStatus('Não foi possível atualizar: '+error.message)}
  finally{webLoading=false}
 }
 async function invoke(command,args={}){

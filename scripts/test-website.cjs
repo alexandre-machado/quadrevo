@@ -49,7 +49,8 @@ const server = http.createServer((req, res) => {
       window.showDirectoryPicker = async () => directory;
     }, { bytes });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
-    await page.getByRole('button', { name: 'Escolher pasta' }).click();
+    await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    await page.getByRole('button', { name: 'Abrir galeria' }).click();
     await page.locator('main button').first().waitFor();
     try {
       await page.waitForFunction(() => Array.from(window.__testCache.keys()).some(name => name.endsWith('.jpg')), null, { timeout: 12000 });
@@ -62,6 +63,15 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => document.querySelector('#player').readyState >= 1);
     await page.locator('#closePlayer').click();
     await page.getByRole('button', { name: 'Atualizar' }).click();
+    await page.getByRole('button', { name: 'Início' }).click();
+    await page.getByRole('button', { name: 'Abrir galeria' }).waitFor();
+    await page.getByRole('button', { name: 'Abrir galeria' }).click();
+    await page.locator('#appContent').waitFor();
+    const about = await browser.newPage();
+    await about.goto(`http://127.0.0.1:${server.address().port}/about/`);
+    const style = await about.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
+    if (style === 'rgba(0, 0, 0, 0)') throw Error('CSS do hotsite não carregou');
+    await about.close();
     await page.waitForTimeout(500);
     if (requests.some(url => url.includes('private-canary-7429'))) throw Error('Nome local enviado em uma requisição');
     const origin = `http://127.0.0.1:${server.address().port}`;
