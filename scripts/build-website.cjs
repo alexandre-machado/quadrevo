@@ -5,9 +5,23 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'artifacts', 'website');
 const source = path.join(root, 'site');
 fs.mkdirSync(path.join(output, 'privacy'), { recursive: true });
-for (const file of ['index.html', 'style.css']) {
+fs.mkdirSync(path.join(output, 'about'), { recursive: true });
+fs.mkdirSync(path.join(output, 'fonts'), { recursive: true });
+fs.copyFileSync(path.join(source, 'index.html'), path.join(output, 'about/index.html'));
+fs.copyFileSync(path.join(source, 'style.css'), path.join(output, 'about/style.css'));
+for (const file of ['web-native.js', 'web.css']) {
   fs.copyFileSync(path.join(source, file), path.join(output, file));
 }
+fs.copyFileSync(path.join(root, 'frontend/theme.css'), path.join(output, 'theme.css'));
+for (const file of ['manrope-latin-wght-normal.woff2', 'manrope-latin-ext-wght-normal.woff2', 'OFL-Manrope.txt']) {
+  fs.copyFileSync(path.join(root, 'frontend/fonts', file), path.join(output, 'fonts', file));
+}
+const gallery = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8')
+  .replace('<script src="native.js"></script>', '<script src="/web-native.js"></script>')
+  .replace('<link rel="stylesheet" href="theme.css">', '<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="/web.css">')
+  .replace('<div id="windowButtons">', '<div id="webLinks"><a href="/about/">Sobre</a><a href="/privacy/">Privacidade</a></div><div id="windowButtons">')
+  .replace("(cacheFolder?'Cache em disco':'Escolha a pasta para ativar o cache em disco')", "'Cache no navegador'");
+fs.writeFileSync(path.join(output, 'index.html'), gallery);
 fs.copyFileSync(path.join(root, 'quadrevo-icon.svg'), path.join(output, 'icon.svg'));
 
 const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
