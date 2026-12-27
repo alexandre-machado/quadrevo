@@ -29,6 +29,7 @@ concurrency:
 
 jobs:
   windows-executable:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -74,7 +75,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: site
-          wranglerVersion: '4'
+          wranglerVersion: '4.177.0'
           command: deploy
       - name: Verify public security headers
         run: |

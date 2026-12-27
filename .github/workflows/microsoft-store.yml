@@ -27,6 +27,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Restrict releases to main
+        shell: pwsh
+        env:
+          REQUEST_PUBLISH: ${{ inputs.publish }}
+        run: |
+          if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            git merge-base --is-ancestor HEAD refs/remotes/origin/main
+            if ($LASTEXITCODE -ne 0) { throw 'Release tags must point to a commit on main.' }
+          } elseif ($env:REQUEST_PUBLISH -eq 'true' -and $env:GITHUB_REF -ne 'refs/heads/main') {
+            throw 'Publishing is restricted to main.'
+          }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
@@ -58,9 +70,9 @@ jobs:
           } else {
             npm run store:build
           }
-          if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar MSIX.' }
+          if ($LASTEXITCODE -ne 0) { throw 'MSIX build failed.' }
           $files = @(Get-ChildItem artifacts/store/*.msix)
-          if ($files.Count -ne 1) { throw 'Esperado exatamente um pacote MSIX.' }
+          if ($files.Count -ne 1) { throw 'Expected exactly one MSIX package.' }
           "file=$($files[0].Name)" >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -75,7 +87,7 @@ jobs:
 
   publish:
     needs: package
-    if: github.event_name == 'push' || inputs.publish == true
+    if: github.event_name == 'push' || (inputs.publish == true && github.ref == 'refs/heads/main')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
