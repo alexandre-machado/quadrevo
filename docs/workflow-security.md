@@ -7,12 +7,15 @@
 - Pull requests run validation without deployment secrets. No workflow uses pull_request_target.
 - Cloudflare deployment and Microsoft Store access checks run from main. Store releases require tags on a commit reachable from main.
 - Deployment credentials are passed only to the steps that need them. The Store access check reports status codes without printing response bodies.
+- GitHub Actions requires full SHA pins. The deployment jobs reference separate Cloudflare and Microsoft Store environments with branch and tag policies.
 
 ## Repository settings
 
 Repository-level secrets can be used by workflows that trusted writers can modify. Limit write access and review changes to .github/workflows/, scripts/, and dependency lockfiles.
 
-For stronger isolation, move deployment secrets into separate GitHub environments for Cloudflare and Microsoft Store. Configure deployment branch restrictions and required reviewers where the plan supports them. Update the jobs to reference those environments before removing repository-level copies. Creating an environment alone does not enable protection.
+The environments cloudflare-production and microsoft-store-production have been created. Cloudflare allows main. Microsoft Store allows main and v* tags. Repository-level secrets remain in place for continuity and are still available to repository workflows. Copy or rotate the credentials into the appropriate environment, verify a deployment, then remove the repository-level copies.
+
+GitHub requires Pro, Team, or Enterprise for environment secrets and deployment branches in private repositories. Required reviewers for private repositories also depend on the plan. Confirm feature availability before relying on the environment policies. No reviewer gate is enabled, so deployments remain automatic.
 
 Enable branch protection or rulesets for main and require the Validate Quadrevo check when supported. Consider enforcing full-SHA action pinning in repository Actions settings. Keep fork pull-request workflows restricted to read-only tokens and without access to secrets.
 

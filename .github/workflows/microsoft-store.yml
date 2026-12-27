@@ -88,6 +88,7 @@ jobs:
   publish:
     needs: package
     if: github.event_name == 'push' || (inputs.publish == true && github.ref == 'refs/heads/main')
+    environment: microsoft-store-production
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
