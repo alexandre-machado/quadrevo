@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Enviar atualização à Microsoft Store'
+        description: 'Submit update to Microsoft Store'
         type: boolean
         default: false
 
@@ -39,7 +39,7 @@ jobs:
         run: |
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
           if ($env:GITHUB_REF_NAME -ne "v$version") {
-            throw "A tag deve corresponder à versão Tauri v$version."
+            throw "The tag must match the Tauri version v$version."
           }
       - name: Build MSIX
         id: package
@@ -52,7 +52,7 @@ jobs:
         run: |
           if (!$env:STORE_PACKAGE_NAME -or !$env:STORE_PUBLISHER -or !$env:STORE_PUBLISHER_DISPLAY_NAME) {
             if ($env:GITHUB_EVENT_NAME -ne 'workflow_dispatch' -or $env:REQUEST_PUBLISH -eq 'true') {
-              throw 'Configure as três variáveis de identidade da Microsoft Store no GitHub.'
+              throw 'Configure the three Microsoft Store identity variables in GitHub.'
             }
             npm run store:dev
           } else {

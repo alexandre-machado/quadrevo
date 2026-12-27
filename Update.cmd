@@ -3,9 +3,9 @@ setlocal
 cd /d "%~dp0"
 node update.cjs
 if errorlevel 1 (
- echo Feche o Quadrevo e verifique os requisitos de compilacao.
+ echo Close Quadrevo and check the build prerequisites.
  pause
  exit /b 1
 )
-echo Quadrevo atualizado.
+echo Quadrevo updated.
 pause

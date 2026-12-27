@@ -5,10 +5,10 @@ async function loadLibrary(choose,folderPath=null){
  if(loading)return
  loading=true
  try{
-  stage.textContent=choose?"Aguardando seleção de pasta…":"Procurando vídeos nas subpastas…"
+  stage.textContent=choose?t("Waiting for folder selection…"):t("Searching subfolders for videos…")
   const collection=await invoke("library",{choose,folderPath})
   if(!collection){
-   stage.textContent=files.length?"Seleção cancelada":"Escolha uma pasta de vídeos"
+   stage.textContent=files.length?t("Selection canceled"):t("Choose a video folder")
    return
   }
   pathPanel.hidden=true
@@ -34,7 +34,7 @@ async function loadLibrary(choose,folderPath=null){
   })))
  }catch(error){
   warn("Falha ao abrir biblioteca",error)
-  stage.textContent="Não foi possível abrir a pasta. Verifique o caminho e as permissões."
+  stage.textContent=t("Could not open the folder. Check the path and permissions.")
   pathPanel.hidden=false
  }finally{loading=false}
 }

@@ -18,7 +18,7 @@ if (!cargoWorks) {
   const cargoBin = homes.map(home => path.join(home, 'bin'))
     .find(dir => fs.existsSync(path.join(dir, cargoName)));
   if (!cargoBin) {
-    console.error('Cargo não encontrado. Instale o Rust com rustup e tente novamente.');
+    console.error('Cargo not found. Install Rust with rustup and try again.');
     process.exit(1);
   }
   const pathKey = Object.keys(env).find(key => key.toLowerCase() === 'path') || 'PATH';

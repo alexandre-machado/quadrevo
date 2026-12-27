@@ -1,7 +1,7 @@
 // All derived video data is stored in the selected directory's .quadrevo-cache.
 // There is deliberately no IndexedDB or localStorage fallback for video data.
 async function indexCache(items){
- if(!cacheFolder)throw Error('Pasta de cache indisponível')
+ if(!cacheFolder)throw Error('Cache folder unavailable')
  const names=new Set()
  for await(const entry of cacheFolder.values())if(entry.kind==='file')names.add(entry.name)
  const keys=items.map(posterId),hits=new Set()
@@ -23,7 +23,7 @@ async function saveCache(key,blob){
  try{await write}finally{if(cacheWrites.get(key)===write)cacheWrites.delete(key)}
 }
 async function writeCacheData(key,blob){
- if(!cacheFolder)throw Error('Pasta de cache indisponível')
+ if(!cacheFolder)throw Error('Cache folder unavailable')
  const handle=await cacheFolder.getFileHandle(await diskName(key),{create:true})
  const stream=await handle.createWritable()
  try{await stream.write(blob);await stream.close()}

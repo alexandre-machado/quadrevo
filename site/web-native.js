@@ -8,7 +8,7 @@ function showWebGallery(){
  document.getElementById('webWelcomeStatus').textContent=''
 }
 function showWebWelcome(){
- if(new URLSearchParams(location.search).get('abrir')==='galeria')history.replaceState(null,'',location.pathname)
+ if((new URLSearchParams(location.search).get('open')==='gallery'||new URLSearchParams(location.search).get('abrir')==='galeria'))history.replaceState(null,'',location.pathname)
  document.body.classList.add('web-welcome')
  document.getElementById('webChooseOther').hidden=!webDirectory
  document.getElementById('webOpen').focus()
@@ -21,7 +21,7 @@ document.getElementById('webOpen').addEventListener('click',()=>webDirectory?ref
 document.getElementById('webChooseOther').addEventListener('click',()=>loadLibrary(true))
 document.getElementById('webHome').addEventListener('click',showWebWelcome)
 document.addEventListener('DOMContentLoaded',()=>{
- if(new URLSearchParams(location.search).get('abrir')==='galeria')showWebGallery()
+ if((new URLSearchParams(location.search).get('open')==='gallery'||new URLSearchParams(location.search).get('abrir')==='galeria'))showWebGallery()
 })
 async function clearLegacyWebCache(){
  // Remove only the preview cache used by the earlier web release.
@@ -39,7 +39,7 @@ async function clearLegacyWebCache(){
   })
   old.close()
   for(const key of Object.keys(localStorage))if(key.startsWith('retry:'))localStorage.removeItem(key)
- }catch(error){console.warn('Não foi possível limpar o cache web anterior',error)}
+ }catch(error){console.warn(t("Could not clear the previous web cache"),error)}
 }
 document.getElementById('confirmDelete').addEventListener('click',()=>{
  // Request write access while the confirmation click still grants user activation.
@@ -56,7 +56,7 @@ async function rememberWebDirectory(directory){
    transaction.objectStore('pastas').put(directory,'web-root')
    transaction.oncomplete=resolve;transaction.onabort=()=>reject(transaction.error)
   })
- }catch(error){console.warn('Não foi possível lembrar a pasta',error)}
+ }catch(error){console.warn(t("Could not remember the folder"),error)}
 }
 async function forgetFolder(){
  if(webLoading)return
@@ -86,8 +86,8 @@ async function restoreWebDirectory(){
   setFolderSelected(true)
   document.getElementById('webChooseOther').hidden=false
   if(await dir.queryPermission({mode:'readwrite'})==='granted')await refresh()
-  else webStatus('Autorize o acesso à pasta lembrada para abrir a galeria.')
- }catch(error){console.warn('Não foi possível restaurar a pasta',error)}
+  else webStatus(t("Grant access to the remembered folder to open the gallery."))
+ }catch(error){console.warn(t("Could not restore the folder"),error)}
 }
 
 function source(file){
@@ -138,11 +138,11 @@ async function loadLibrary(pick){
  webLoading=true
  try{
   if(typeof window.showDirectoryPicker!=='function'){
-   webStatus('Use Chrome ou Edge para acessar a pasta e salvar o cache nela.');return
+   webStatus(t("Use Chrome or Edge to access the folder and save its cache."));return
   }
   const dir=await window.showDirectoryPicker({id:'quadrevo-library',mode:'readwrite'})
   const diskCache=await dir.getDirectoryHandle('.quadrevo-cache',{create:true})
-  stage.textContent='Lendo a pasta…'
+  stage.textContent=t("Reading folder…")
   const selected=await scanWebDirectory(dir)
   releaseWebUrls()
   webDirectory=dir;webFiles=selected;cacheFolder=diskCache
@@ -152,9 +152,9 @@ async function loadLibrary(pick){
   pathPanel.hidden=true
   display(selected)
   showWebGallery()
-  webStatus(selected.length?'Biblioteca aberta':'Nenhum vídeo encontrado')
+  webStatus(selected.length?t("Library opened"):t("No videos found"))
  }catch(error){
-  if(error.name!=='AbortError')webStatus('Não foi possível abrir a pasta: '+error.message)
+  if(error.name!=='AbortError')webStatus(t("Could not open the folder: ")+error.message)
  }finally{webLoading=false}
 }
 function choose(){return loadLibrary(true)}
@@ -165,14 +165,14 @@ async function refresh(){
  webLoading=true
  try{
   if(typeof webDirectory.requestPermission==='function' && await webDirectory.requestPermission({mode:'readwrite'})!=='granted'){
-   webStatus('Autorize o acesso à pasta ou escolha outra pasta');return
+   webStatus(t("Grant folder access or choose another folder"));return
   }
   cacheFolder=await webDirectory.getDirectoryHandle('.quadrevo-cache',{create:true})
   await clearLegacyWebCache()
   const selected=await scanWebDirectory(webDirectory)
   releaseWebUrls();webFiles=selected;display(selected)
-  showWebGallery();webStatus('Biblioteca atualizada')
- }catch(error){webStatus('Não foi possível atualizar: '+error.message)}
+  showWebGallery();webStatus(t("Library refreshed"))
+ }catch(error){webStatus(t("Could not refresh: ")+error.message)}
  finally{webLoading=false}
 }
 async function invoke(command,args={}){
@@ -194,16 +194,16 @@ async function invoke(command,args={}){
  }
  if(command==='delete_video'){
   const file=webFiles.find(item=>item.id===args.id),parent=webEntries.get(args.id)
-  if(!file||!parent)throw Error('Este navegador não permite excluir arquivos da pasta selecionada.')
+  if(!file||!parent)throw Error(t("This browser cannot delete files from the selected folder."))
   if(webWritePermission && await webWritePermission!=='granted'){
-   throw Error('Permissão de gravação não concedida.')
+   throw Error(t("Write permission was not granted."))
   }
   await parent.removeEntry(file.name)
   const warnings=[]
   for(const name of args.cacheNames||[]){
    if(!/^[a-f0-9]{64}\.(jpg|gif|json)$/.test(name))continue
    try{await cacheFolder?.removeEntry(name)}catch(error){
-    if(error.name!=='NotFoundError')warnings.push('Não foi possível remover '+name)
+    if(error.name!=='NotFoundError')warnings.push(t("Could not remove ")+name)
    }
   }
   webFiles=webFiles.filter(item=>item!==file);webEntries.delete(file.id)
@@ -213,5 +213,5 @@ async function invoke(command,args={}){
   }
   return warnings
  }
- throw Error('Operação indisponível no navegador: '+command)
+ throw Error(t("Operation unavailable in the browser: ")+command)
 }
