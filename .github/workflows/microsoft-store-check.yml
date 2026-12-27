@@ -1,0 +1,29 @@
+name: Check Microsoft Store access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+      - name: Check product access without publishing
+        shell: pwsh
+        env:
+          TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+        run: |
+          foreach ($name in @('TENANT_ID', 'SELLER_ID', 'CLIENT_ID', 'CLIENT_SECRET')) {
+            if (![Environment]::GetEnvironmentVariable($name)) { throw "Secret ausente: $name" }
+          }
+          msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao configurar o acesso ao Partner Center.' }
+          $null = & msstore apps get 9N1R4FB7CQR9
+          if ($LASTEXITCODE -ne 0) { throw 'Não foi possível consultar o produto Quadrevo.' }
+          Write-Host 'Acesso ao produto verificado. Nenhuma publicação foi enviada.'
