@@ -30,6 +30,8 @@ Run node scripts/build-website.cjs after building the Windows executable to gene
 
 The Validate Quadrevo workflow runs on pull requests and pushes to main. It installs dependencies, builds the Windows app, and runs the browser, localization, download checksum, and privacy checks. Run npm run test:web locally after building.
 
+The Publish Windows release workflow builds the unsigned Windows executable and publishes it with a SHA-256 checksum to GitHub Releases when a vX.Y.Z tag matches the Tauri version and points to a commit on main. The same tag also triggers the Microsoft Store workflow, which can publish an update to the Store.
+
 ## Microsoft Store (Windows)
 
 Store listing materials are in artifacts/store-listing/. Generated MSIX packages are stored under artifacts/store/ and are excluded from Git.
