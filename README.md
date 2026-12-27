@@ -20,8 +20,6 @@ A interface mantida está em `frontend/index.html`, com o tema em `frontend/them
 
 O ícone original está em `quadrevo-icon.svg`. Para regenerar os ícones do Tauri, execute `npx tauri icon quadrevo-icon.svg`.
 
-O comando legado `npm run sync` importa um HTML externo em `..\fl\galeria.html` e pode sobrescrever a interface mantida. Use apenas para uma importação deliberada e revise o resultado antes de compilar.
-
 O backend em `src-tauri/src/main.rs` controla a varredura, o acesso aos vídeos e o cache. Verifique reprodução, navegação, miniaturas e áudio em cada plataforma.
 
 ## Microsoft Store (Windows)
