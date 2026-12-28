@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+      - 'desktop-v*'
 
 permissions:
   contents: read
@@ -26,20 +27,30 @@ jobs:
           git merge-base --is-ancestor HEAD refs/remotes/origin/main
           if ($LASTEXITCODE -ne 0) { throw 'Release tags must point to a commit on main.' }
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          if ($env:GITHUB_REF_NAME -ne "v$version") { throw 'The tag must match the Tauri version.' }
+          if ($env:GITHUB_REF_NAME -notin @("v$version", "desktop-v$version")) { throw 'The tag must match the Tauri version.' }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Prepare executable and checksum
+      - name: Preserve standalone executable
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force artifacts/github-release | Out-Null
           Copy-Item src-tauri/target/release/quadrevo.exe artifacts/github-release/Quadrevo.exe
-          $hash = (Get-FileHash artifacts/github-release/Quadrevo.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          [IO.File]::WriteAllText((Join-Path (Resolve-Path artifacts/github-release) 'Quadrevo.exe.sha256'), "$hash  Quadrevo.exe`n", [Text.UTF8Encoding]::new($false))
+      - run: npm run bundle -- --bundles msi
+      - name: Prepare Windows packages and checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts/github-release | Out-Null
+          $msi = @(Get-ChildItem src-tauri/target/release/bundle/msi/*.msi)
+          if ($msi.Count -ne 1) { throw 'Expected exactly one MSI installer.' }
+          Copy-Item $msi[0].FullName artifacts/github-release/Quadrevo.msi
+          foreach ($file in @('Quadrevo.exe', 'Quadrevo.msi')) {
+            $hash = (Get-FileHash "artifacts/github-release/$file" -Algorithm SHA256).Hash.ToLowerInvariant()
+            [IO.File]::WriteAllText((Join-Path (Resolve-Path artifacts/github-release) "$file.sha256"), "$hash  $file`n", [Text.UTF8Encoding]::new($false))
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: github-windows-release
@@ -63,10 +74,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cd release
-          sha256sum --check Quadrevo.exe.sha256
+          sha256sum --check Quadrevo.exe.sha256 Quadrevo.msi.sha256
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" Quadrevo.exe Quadrevo.exe.sha256
+            gh release upload "$GITHUB_REF_NAME" Quadrevo.exe Quadrevo.exe.sha256 Quadrevo.msi Quadrevo.msi.sha256
           else
-            gh release create "$GITHUB_REF_NAME" Quadrevo.exe Quadrevo.exe.sha256 \
+            gh release create "$GITHUB_REF_NAME" Quadrevo.exe Quadrevo.exe.sha256 Quadrevo.msi Quadrevo.msi.sha256 \
               --verify-tag --title "Quadrevo $GITHUB_REF_NAME" --generate-notes
           fi
